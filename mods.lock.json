@@ -1,0 +1,74 @@
+[
+  {
+    "file": "gtceu-1.20.1-7.5.3.jar",
+    "url": "https://mediafilez.forgecdn.net/files/7917/773/gtceu-1.20.1-7.5.3.jar",
+    "sha256": "d6560d8b695828a763389d3f45e0210ef70c1892c7b1633ac458544905df1a0d",
+    "server": true
+  },
+  {
+    "file": "create-1.20.1-6.0.8.jar",
+    "url": "https://cdn.modrinth.com/data/LNytGWDc/versions/8amzvn9x/create-1.20.1-6.0.8.jar",
+    "sha256": "6fbb910c367dbce8e4fc7e5bf64b6edd4de980906ed00af8e47e4af843c0d9b0",
+    "server": true
+  },
+  {
+    "file": "appliedenergistics2-forge-15.4.12.jar",
+    "url": "https://cdn.modrinth.com/data/XxWD5pD3/versions/QRpVsqDI/appliedenergistics2-forge-15.4.12.jar",
+    "sha256": "b9c5928893a20d3feb0b4393e2c23d756a16d9abee24d9c14c98e6096d53844d",
+    "server": true
+  },
+  {
+    "file": "kubejs-forge-2001.6.5-build.26.jar",
+    "url": "https://cdn.modrinth.com/data/umyGl7zF/versions/hVR2xUSr/kubejs-forge-2001.6.5-build.26.jar",
+    "sha256": "1769312192fbf9d72f45054ba61130523bfb471b5f480a4bff8c210ec09400bb",
+    "server": true
+  },
+  {
+    "file": "kubejs-create-forge-2001.3.0-build.8.jar",
+    "url": "https://cdn.modrinth.com/data/T38eAZQC/versions/5vppyenb/kubejs-create-forge-2001.3.0-build.8.jar",
+    "sha256": "7ed3229677a98159badd9250f8e9555b5e8f7f7b55981f1a99b11e30574bafd4",
+    "server": true
+  },
+  {
+    "file": "ftb-quests-forge-2001.4.22.jar",
+    "url": "https://mediafilez.forgecdn.net/files/8078/538/ftb-quests-forge-2001.4.22.jar",
+    "sha256": "9ea9d159a78a2724cfe0457b024680fdb52a2126eff9cfa5280a30578f647a68",
+    "server": true
+  },
+  {
+    "file": "probejs-6.0.1-forge.jar",
+    "url": "https://mediafilez.forgecdn.net/files/5227/399/probejs-6.0.1-forge.jar",
+    "sha256": "139b586b87a8bad536e0a8983fc01c48e8ff46fb2e5881b52ac8b59f44b1e609",
+    "server": false
+  },
+  {
+    "file": "architectury-9.2.14-forge.jar",
+    "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/1MKTLiiG/architectury-9.2.14-forge.jar",
+    "sha256": "218b471d0b8a1f6cda14cfc1beb9eeb0df54304500acc6c5613d9b88ec65d9af",
+    "server": true
+  },
+  {
+    "file": "rhino-forge-2001.2.3-build.10.jar",
+    "url": "https://cdn.modrinth.com/data/sk9knFPE/versions/uNALdylI/rhino-forge-2001.2.3-build.10.jar",
+    "sha256": "fed2211429301bf043864183cab9ab8e92d4cc4dbb9e488ce6c75217c54584a6",
+    "server": true
+  },
+  {
+    "file": "guideme-20.1.15.jar",
+    "url": "https://cdn.modrinth.com/data/Ck4E7v7R/versions/i7Tp1AHw/guideme-20.1.15.jar",
+    "sha256": "cf8052ab3da121012efc59a20e731c24bfe7488dfa556c9b88809f42dea3b24a",
+    "server": true
+  },
+  {
+    "file": "ftb-library-forge-2001.2.13.jar",
+    "url": "https://mediafilez.forgecdn.net/files/8226/927/ftb-library-forge-2001.2.13.jar",
+    "sha256": "41810281b65336265cae2c88412022d02f2f0a3f28c66a06173d86f98acf14a7",
+    "server": true
+  },
+  {
+    "file": "ftb-teams-forge-2001.3.2.jar",
+    "url": "https://mediafilez.forgecdn.net/files/7499/810/ftb-teams-forge-2001.3.2.jar",
+    "sha256": "b1cb4d82ea9f137a87e12a7aaf3329619294b56f7d70337dfd557a76e10b6e07",
+    "server": true
+  }
+]
