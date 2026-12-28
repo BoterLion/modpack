@@ -1,3 +1,9 @@
 /development/
 *.jar
 *.log
+accounts.json
+saves/
+world/
+logs/
+crash-reports/
+eula.txt
