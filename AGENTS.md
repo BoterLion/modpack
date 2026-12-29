@@ -2,6 +2,7 @@
 
 ## Voor alle agents
 
+- Lees eerst `MODPACK_DESIGN.md` en `DECISIONS.md`.
 - Werk altijd op een feature branch, nooit direct op `main`.
 - Maak bij grotere wijzigingen eerst een kort plan (structuur, risico's, te wijzigen bestanden) voordat je code aanpast.
 - Voer na elke codewijziging de relevante checks, linters of tests uit. Er is nog geen testsuite. Minimaal: `git diff --check`, gewijzigde JSON-bestanden parsen en bij KubeJS-wijzigingen de testserver starten en de logs op scriptfouten controleren. Meld wat niet is gedraaid.
