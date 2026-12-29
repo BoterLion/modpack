@@ -21,6 +21,14 @@ legacyForge {
             type = 'gameTestServer'
             systemProperty 'forge.enabledGameTestNamespaces', 'gtkinetic'
         }
+        // GregTech only builds machine models at runtime for KubeJS machines; ours come from datagen.
+        data {
+            data()
+            programArguments.addAll '--mod', 'gtkinetic', '--all',
+                    '--output', file('src/generated/resources').absolutePath,
+                    '--existing', file('src/main/resources').absolutePath,
+                    '--existing-mod', 'gtceu', '--existing-mod', 'create'
+        }
     }
 }
 
@@ -55,4 +63,6 @@ tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 processResources {
     inputs.property 'version', version
     filesMatching('META-INF/mods.toml') { expand version: version }
+    // Datagen output, minus its lang files: the hand-written ones are complete.
+    from('src/generated/resources') { exclude '.cache', 'assets/gtkinetic/lang' }
 }

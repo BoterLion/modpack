@@ -18,6 +18,12 @@
     "server": true
   },
   {
+    "file": "Jade-1.20.1-Forge-11.13.4.jar",
+    "url": "https://cdn.modrinth.com/data/nvQzSEkH/versions/Fsg63VLw/Jade-1.20.1-Forge-11.13.4.jar",
+    "sha256": "4b9c7ca7794e728d003fb94b2e579a5bde6ec9cc3c2f965e1209876baab423d3",
+    "server": true
+  },
+  {
     "file": "kubejs-forge-2001.6.5-build.26.jar",
     "url": "https://cdn.modrinth.com/data/umyGl7zF/versions/hVR2xUSr/kubejs-forge-2001.6.5-build.26.jar",
     "sha256": "1769312192fbf9d72f45054ba61130523bfb471b5f480a4bff8c210ec09400bb",

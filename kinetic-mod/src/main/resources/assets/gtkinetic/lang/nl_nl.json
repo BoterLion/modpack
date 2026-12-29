@@ -1,5 +1,9 @@
 {
   "block.gtkinetic.hv_kinetic_input_hatch": "HV-invoerluik voor rotatie",
   "block.gtkinetic.kinetic_test_machine": "Kinetische testmachine",
-  "gtkinetic.waiting.kinetic_input": "Wacht op rotatie"
+  "block.gtkinetic.kinetic_coupler": "Kinetic Coupler",
+  "itemGroup.gtkinetic": "GT Kinetic",
+  "gtkinetic.waiting.no_coupler": "Geen Kinetic Coupler voor de hatch",
+  "gtkinetic.waiting.overstressed": "Kinetisch netwerk is overbelast",
+  "gtkinetic.waiting.too_slow": "Draait te langzaam (minimaal %s RPM)"
 }

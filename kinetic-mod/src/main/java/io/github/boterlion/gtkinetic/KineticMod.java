@@ -12,6 +12,7 @@ import com.gregtechceu.gtceu.common.data.GCYMBlocks;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 import static com.gregtechceu.gtceu.api.GTValues.HV;
@@ -29,6 +30,8 @@ public class KineticMod {
         context.getModEventBus()
                 .addGenericListener(MachineDefinition.class, this::registerMachines);
         REGISTRATE.registerRegistrate();
+        KineticContent.register(context.getModEventBus());
+        context.registerConfig(ModConfig.Type.SERVER, KineticConfig.SPEC);
     }
 
     private void registerMachines(GTCEuAPI.RegisterEvent<ResourceLocation, MachineDefinition> event) {

@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "gtkinetic:block/kinetic_coupler"
+    },
+    "facing=down": {
+      "model": "gtkinetic:block/kinetic_coupler",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "gtkinetic:block/kinetic_coupler",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "gtkinetic:block/kinetic_coupler",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "gtkinetic:block/kinetic_coupler",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east": {
+      "model": "gtkinetic:block/kinetic_coupler",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

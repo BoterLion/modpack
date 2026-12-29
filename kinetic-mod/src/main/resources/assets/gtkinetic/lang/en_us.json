@@ -1,5 +1,9 @@
 {
   "block.gtkinetic.hv_kinetic_input_hatch": "HV Kinetic Input Hatch",
   "block.gtkinetic.kinetic_test_machine": "Kinetic Test Machine",
-  "gtkinetic.waiting.kinetic_input": "Waiting for kinetic input"
+  "block.gtkinetic.kinetic_coupler": "Kinetic Coupler",
+  "itemGroup.gtkinetic": "GT Kinetic",
+  "gtkinetic.waiting.no_coupler": "No Kinetic Coupler on the hatch front",
+  "gtkinetic.waiting.overstressed": "Kinetic network is overstressed",
+  "gtkinetic.waiting.too_slow": "Rotation too slow (needs %s RPM)"
 }

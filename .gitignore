@@ -6,6 +6,8 @@
 /kinetic-mod/build/
 /kinetic-mod/.gradle/
 /kinetic-mod/run/
+/kinetic-mod/src/generated/resources/.cache/
+/kinetic-mod/src/generated/resources/assets/gtkinetic/lang/
 *.log
 accounts.json
 saves/

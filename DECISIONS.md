@@ -37,3 +37,16 @@
 - Een afgerond recept blijft in GTCEu gecachet; zonder de extra stap naar `IDLE` levert pauzeren op dat moment dubbele output (8 in plaats van 4 zaden in de test).
 - Tijdelijke schakelaar: redstone op de hatch. Stap 3 vervangt `isKineticReady()` door de coupler.
 - Bewijs: 3 ingame-tests (`kinetic-mod/gradlew runGameTestServer`), die alle drie falen als een van beide beveiligingen ontbreekt. Daarnaast handmatig een echte serverherstart halverwege een recept: voortgang 199/400 bleef staan, daarna precies 4 zaden en 800 EU verbruikt.
+
+## Stap 3 t/m 5 — Kinetic Coupler
+
+- De coupler is een gewoon Create-kinetisch blok met de as aan de voorkant; de hatch staat tegen de achterkant. Stress-impact = `hvStress / minimumRpm` (4096 / 64 = 64 SU per RPM), instelbaar in de serverconfig `gtkinetic-server.toml`.
+- De redstone-schakelaar uit stap 2 is vervangen: de hatch leest elke tick de coupler. Een niet-geladen coupler pauzeert; er wordt geen chunk geforceerd geladen. Draait de motor in een niet-geladen chunk, dan geldt Creates eigen gedrag.
+- Een hatch is niet deelbaar tussen multiblocks, zodat elke machine zelf stress betaalt.
+- Uitzetten tijdens het wachten op aandrijving zet meteen uit; anders zou GTCEu nog één recept starten. Na een stroomtekort gaat de wachttijd (`runDelay`) op nul, anders blijft een oude reden staan.
+- Een blok uit de multiblockstructuur breken tijdens een recept verliest de grondstoffen. Dat is standaardgedrag van GTCEu; de coupler breken pauzeert alleen.
+- De reden staat in het multiblockscherm en in Jade (via GTCEu's eigen Jade-koppeling). Jade 11.13.4 is daarvoor aan het pakket toegevoegd.
+- Bewijs: 6 ingame-tests met een echte Creative Motor. Voor richting, overbelasting, minimumsnelheid, stap naar `IDLE`, uitzetten en wachttijd is de beveiliging weggehaald en faalde telkens een test. Niet-deelbaar is alleen in de GTCEu-broncode nagegaan. Echte serverherstart tijdens een lopend recept over de chunkgrens: 162/400 liep door tot precies 4 zaden en 800 EU.
+- GTCEu 7.5 genereert machinemodellen tijdens het spelen alleen voor KubeJS-machines. Onze modellen komen uit datagen (`kinetic-mod/gradlew runData`); de uitvoer in `src/generated/resources` staat in git, zonder de gegenereerde taalbestanden. Na een wijziging aan een GT-machinedefinitie opnieuw draaien.
+- In de client gecontroleerd op de wegwerpserver: modellen, halve as, namen en de reden in Jade (`Rotation too slow (needs 64 RPM)`).
+- Nog niet: craftingrecepten voor coupler en hatch, eigen textures (de coupler gebruikt andesite casing), een speeltest door een mens en het multiblockscherm op het oog.
