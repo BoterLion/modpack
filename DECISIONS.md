@@ -30,3 +30,10 @@
 - Stilstand volgt de regel van Create: stress telt zolang de coupler wordt aangedreven, ook zonder recept en tijdens overbelasting. Gecontroleerd in de Create 6.0.8-jar: `KineticNetwork.calculateStress` rekent met `getTheoreticalSpeed`.
 - Minimumsnelheid 64 RPM, mod-ID `gtkinetic`, licentie voorlopig LGPL-3.0 (zelfde als GTCEu; vóór publicatie opnieuw beoordelen).
 - Buildbasis: Gradle-wrapper en ModDevGradle 2.0.91 uit `GregTechCEu/1.20.1-Addon-Template`, zonder mixins. Bouwen met Java 17: `kinetic-mod/gradlew build`. Create wordt tegen Maven-build 6.0.8-291 gecompileerd.
+
+## Stap 2 — recept pauzeren zonder verlies
+
+- De testmachine pauzeert in een eigen `RecipeLogic.serverTick`, vóór er iets verbruikt wordt. Niet via `onWorking()`: `false` daar roept `interruptRecipe()` aan, waarna de al verbruikte grondstoffen weg zijn.
+- Een afgerond recept blijft in GTCEu gecachet; zonder de extra stap naar `IDLE` levert pauzeren op dat moment dubbele output (8 in plaats van 4 zaden in de test).
+- Tijdelijke schakelaar: redstone op de hatch. Stap 3 vervangt `isKineticReady()` door de coupler.
+- Bewijs: 3 ingame-tests (`kinetic-mod/gradlew runGameTestServer`), die alle drie falen als een van beide beveiligingen ontbreekt. Daarnaast handmatig een echte serverherstart halverwege een recept: voortgang 199/400 bleef staan, daarna precies 4 zaden en 800 EU verbruikt.

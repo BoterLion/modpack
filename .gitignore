@@ -5,6 +5,7 @@
 !/kinetic-mod/gradle/wrapper/gradle-wrapper.jar
 /kinetic-mod/build/
 /kinetic-mod/.gradle/
+/kinetic-mod/run/
 *.log
 accounts.json
 saves/

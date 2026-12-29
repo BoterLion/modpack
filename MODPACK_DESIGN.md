@@ -221,6 +221,7 @@ kinetic-mod/           # eigen Java-mod
 - [ ] Wat is het einditem of eindbouwwerk op ZPM?
 - [ ] Werkt KubeJS Create goed met de gekozen Create-versie, of wordt het CreateJS?
 - [ ] Wel of geen Greate?
+- [ ] GregTechs eigen grote multiblocks (maceration, centrifuge, mixer, press, cutter, wiremill) ook om stress laten vragen: de Kinetic Input Hatch aan hun patroon toevoegen en het pauzeren aan hun receptlogica hangen. Nu pauzeert alleen de testmachine. Uiterlijk bij fase 6.
 - [ ] Welke ertsaders komen verder weg te liggen?
 - [ ] CurseForge, Modrinth of allebei? Controleer per mod of die daar in een pack mag, vooral FTB Quests op Modrinth.
 - [ ] Alleen tech, of ook een beetje exploration?

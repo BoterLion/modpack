@@ -16,6 +16,12 @@ legacyForge {
     mods {
         gtkinetic { sourceSet sourceSets.main }
     }
+    runs {
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'forge.enabledGameTestNamespaces', 'gtkinetic'
+        }
+    }
 }
 
 repositories {
