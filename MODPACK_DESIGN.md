@@ -101,7 +101,7 @@ Dit is het **grootste technische risico** en wordt daarom als eerste gebouwd.
 
 ### Blok 1: Kinetic Input Hatch (HV t/m ZPM)
 - Is een multiblock-onderdeel van GregTech.
-- Krijgt de rotatie van een los blok ernaast, de **Kinetic Coupler**, dat de as-aansluiting voor Create heeft. Eén coupler per hatch.
+- Krijgt de rotatie van een los blok ernaast, de **Kinetic Coupler**, dat de as-aansluiting voor Create heeft. Eén coupler per hatch. Hij zit als aansluiting op de voorkant van de hatch en neemt diens behuizing over, zodat het als één onderdeel leest.
 - Vraagt stress van het Create-netwerk, volgens de normale regel van Create: zolang de coupler wordt aangedreven, ook als de multiblock niets doet. Bij overbelasting staat het hele netwerk stil tot er weer genoeg capaciteit is.
 - De multiblock draait alleen als het netwerk draait, niet overbelast is en snel genoeg gaat.
 - Valt de stress weg, dan pauzeert het recept. Er gaan geen items verloren.

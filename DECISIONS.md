@@ -49,4 +49,11 @@
 - Bewijs: 6 ingame-tests met een echte Creative Motor. Voor richting, overbelasting, minimumsnelheid, stap naar `IDLE`, uitzetten en wachttijd is de beveiliging weggehaald en faalde telkens een test. Niet-deelbaar is alleen in de GTCEu-broncode nagegaan. Echte serverherstart tijdens een lopend recept over de chunkgrens: 162/400 liep door tot precies 4 zaden en 800 EU.
 - GTCEu 7.5 genereert machinemodellen tijdens het spelen alleen voor KubeJS-machines. Onze modellen komen uit datagen (`kinetic-mod/gradlew runData`); de uitvoer in `src/generated/resources` staat in git, zonder de gegenereerde taalbestanden. Na een wijziging aan een GT-machinedefinitie opnieuw draaien.
 - In de client gecontroleerd op de wegwerpserver: modellen, halve as, namen en de reden in Jade (`Rotation too slow (needs 64 RPM)`).
-- Nog niet: craftingrecepten voor coupler en hatch, eigen textures (de coupler gebruikt andesite casing), een speeltest door een mens en het multiblockscherm op het oog.
+- Nog niet: craftingrecepten voor coupler en hatch, eigen textures, een speeltest door een mens en het multiblockscherm op het oog.
+
+
+## Speeltest 30 december 2026
+
+- Nick vond de coupler als los casingblok slordig en wilde hem in de hatch verwerkt. Gekozen: twee blokken houden, de coupler als aansluiting op de hatch. Eén gecombineerd blok moet GregTechs block entity nabouwen en is kwetsbaarder bij updates en herladen.
+- De behuizing wordt alleen op de client overgenomen (`KineticCouplerModel`); blockstate, opslag en werking zijn niet veranderd.
+- Bij stilstand staat er nu "No rotation" in plaats van "te langzaam".

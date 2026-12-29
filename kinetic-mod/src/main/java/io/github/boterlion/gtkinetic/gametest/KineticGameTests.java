@@ -42,6 +42,7 @@ import static com.gregtechceu.gtceu.api.GTValues.HV;
 public class KineticGameTests {
     private static final String NO_COUPLER = "gtkinetic.waiting.no_coupler";
     private static final String TOO_SLOW = "gtkinetic.waiting.too_slow";
+    private static final String NO_ROTATION = "gtkinetic.waiting.no_rotation";
     private static final String OVERSTRESSED = "gtkinetic.waiting.overstressed";
 
     @GameTest(template = "empty_5x5", timeoutTicks = 900)
@@ -65,7 +66,7 @@ public class KineticGameTests {
             rig.placeCoupler();
         });
         helper.runAfterDelay(120, () -> {
-            rig.checkNotStarted(TOO_SLOW);
+            rig.checkNotStarted(NO_ROTATION);
             rig.drive(32);
         });
         helper.runAfterDelay(160, () -> {
@@ -81,7 +82,7 @@ public class KineticGameTests {
         var rig = new Rig(helper);
         rig.placeCoupler();
         rig.drive(64);
-        rig.awaitHalfway(() -> rig.pauseThenResume(rig::stopMotor, () -> rig.drive(64), TOO_SLOW, false));
+        rig.awaitHalfway(() -> rig.pauseThenResume(rig::stopMotor, () -> rig.drive(64), NO_ROTATION, false));
     }
 
     @GameTest(template = "empty_5x5", timeoutTicks = 900)
@@ -89,7 +90,7 @@ public class KineticGameTests {
         var rig = new Rig(helper);
         rig.placeCoupler();
         rig.drive(64);
-        rig.awaitHalfway(() -> rig.pauseThenResume(rig::stopMotor, () -> rig.drive(64), TOO_SLOW, true));
+        rig.awaitHalfway(() -> rig.pauseThenResume(rig::stopMotor, () -> rig.drive(64), NO_ROTATION, true));
     }
 
     @GameTest(template = "empty_5x5", timeoutTicks = 900)
@@ -119,7 +120,7 @@ public class KineticGameTests {
             // Long enough for two failed attempts, so GT is now backing off.
             helper.runAfterDelay(80, rig::stopMotor);
             helper.runAfterDelay(100, () -> {
-                rig.checkReason(TOO_SLOW);
+                rig.checkReason(NO_ROTATION);
                 rig.energy.setEnergyStored(10000);
                 rig.drive(64);
             });

@@ -35,6 +35,9 @@ final class KineticInputHatch extends TieredPartMachine {
         if (coupler.isOverStressed()) {
             return Component.translatable("gtkinetic.waiting.overstressed");
         }
+        if (coupler.getSpeed() == 0) {
+            return Component.translatable("gtkinetic.waiting.no_rotation");
+        }
         if (Math.abs(coupler.getSpeed()) < KineticConfig.minRpm()) {
             return Component.translatable("gtkinetic.waiting.too_slow", KineticConfig.minRpm());
         }
