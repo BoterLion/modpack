@@ -101,8 +101,8 @@ Dit is het **grootste technische risico** en wordt daarom als eerste gebouwd.
 
 ### Blok 1: Kinetic Input Hatch (HV t/m ZPM)
 - Is een multiblock-onderdeel van GregTech.
-- Heeft één as-aansluiting voor Create.
-- Vraagt stress van het Create-netwerk.
+- Krijgt de rotatie van een los blok ernaast, de **Kinetic Coupler**, dat de as-aansluiting voor Create heeft. Eén coupler per hatch.
+- Vraagt stress van het Create-netwerk, volgens de normale regel van Create: zolang de coupler wordt aangedreven, ook als de multiblock niets doet. Bij overbelasting staat het hele netwerk stil tot er weer genoeg capaciteit is.
 - De multiblock draait alleen als het netwerk draait, niet overbelast is en snel genoeg gaat.
 - Valt de stress weg, dan pauzeert het recept. Er gaan geen items verloren.
 - Toont in Jade en in de multiblock-UI waarom hij stilstaat.
@@ -113,7 +113,7 @@ Dit is het **grootste technische risico** en wordt daarom als eerste gebouwd.
 - Er komt **geen** blok voor stress naar EU.
 
 ### Startwaarden om te testen
-Dit zijn voorstellen, geen geteste balans. Zet ze in één configbestand.
+Dit zijn voorstellen, geen geteste balans. Zet ze in één configbestand. De minimumsnelheid is 64 RPM. Zoals bij Create groeit de stress mee met de snelheid: de HV-hatch vraagt 64 SU per RPM.
 
 | Tier | Stress per hatch bij minimumsnelheid |
 |---|---|
@@ -130,6 +130,8 @@ Dit zijn voorstellen, geen geteste balans. Zet ze in één configbestand.
 - De bestaande grote multiblocks komen waarschijnlijk pas rond IV vrij. Maak daarom twee kleine eigen multiblocks: een **Kinetic Crusher** (HV) en een **Kinetic Mixer** (EV).
 
 ### Technische aanpak
+Het prototype gebruikt **plan B** (punt 3). Eén gecombineerd blok kan later alsnog. De mod-ID is `gtkinetic`; wijzig die niet meer zodra er werelden mee zijn.
+
 1. Bekijk de oude Create-integratie in de GregTech-broncode van vóór versie 1.6.0, bijvoorbeeld de laatste 1.5.x-tag voor 1.20.1. Zoek op `Kinetic` en `Stress`. Die code is gemaakt voor een oudere Create, dus kopiëren werkt niet zomaar.
 2. Lastig punt: het blok moet tegelijk een GregTech-machine en een kinetisch blok van Create zijn.
 3. **Plan B:** maak een los Create-blok, de Kinetic Coupler, dat tegen de hatch aan staat. De hatch leest dan alleen de snelheid en stress uit.

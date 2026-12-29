@@ -2,6 +2,9 @@
 !/development/*.py
 !/development/trace.jfc
 *.jar
+!/kinetic-mod/gradle/wrapper/gradle-wrapper.jar
+/kinetic-mod/build/
+/kinetic-mod/.gradle/
 *.log
 accounts.json
 saves/

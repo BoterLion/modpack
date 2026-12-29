@@ -23,3 +23,10 @@
 - Reden: GTCEu 7.5.3, KubeJS 2001.6.5-build.26 en Rhino 2001.2.3-build.10 zijn de nieuwste stabiele versies, en de client-verwijzing staat ook nog in de 1.20.1-broncode van GTCEu.
 - Gevolg: van klassen als `GTItems` kunnen serverscripts de methoden niet aanroepen. Velden werken (getest met `ELECTRIC_MOTOR_LV`).
 - De client heeft op 29 december 2026 verbinding gemaakt met de dedicated server (serverlog: `joined the game`). Daarbij op de server alleen de drie bekende meldingen, geen clientfouten na het verbinden en geen KubeJS-scriptfouten. Daarmee is aan de eisen van fase 0 voldaan.
+
+# Besluiten — fase 1
+
+- 29 december 2026: Nick kiest voor het prototype plan B: een gewone GregTech-hatch met een losse Kinetic Coupler ernaast. Reden: een gecombineerd blok bouwt GregTech-machinelogica na in een Create-blok, met meer risico bij herstarten en synchroniseren. CTPP wordt niet als dependency gebruikt (extra mods, gebouwd tegen de GTCEu-fork van CTNH).
+- Stilstand volgt de regel van Create: stress telt zolang de coupler wordt aangedreven, ook zonder recept en tijdens overbelasting. Gecontroleerd in de Create 6.0.8-jar: `KineticNetwork.calculateStress` rekent met `getTheoreticalSpeed`.
+- Minimumsnelheid 64 RPM, mod-ID `gtkinetic`, licentie voorlopig LGPL-3.0 (zelfde als GTCEu; vóór publicatie opnieuw beoordelen).
+- Buildbasis: Gradle-wrapper en ModDevGradle 2.0.91 uit `GregTechCEu/1.20.1-Addon-Template`, zonder mixins. Bouwen met Java 17: `kinetic-mod/gradlew build`. Create wordt tegen Maven-build 6.0.8-291 gecompileerd.
