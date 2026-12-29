@@ -1,4 +1,6 @@
-/development/
+/development/*
+!/development/*.py
+!/development/trace.jfc
 *.jar
 *.log
 accounts.json
