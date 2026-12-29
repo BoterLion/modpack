@@ -16,3 +16,10 @@
 - Twee aparte lokale testwerelden, zelfde Forge en Java. Alleen GTCEu: 0 ERROR. GTCEu + KubeJS, Rhino en Architectury: 8 RuntimeDistCleaner-fouten, ook zonder Create, AE2 en FTB. Beide servers starten en sluiten normaal af.
 - Java Flight Recorder: Rhino JavaMembers.getAccessibleMethods:758 inspecteert bij startup en serverregistratie GTItems (GregTechKubeJSPlugin:307) en DraggableScrollableWidgetGroup, PhantomFluidWidget en SceneWidget (LDLibKubeJSPlugin:76/80/82). Hierbij probeert Forge clientklassen te laden. Rhino meldt daarnaast ItemColor bij GTMaterialBlocks en GTMaterialItems.
 - Alleen in de testmap: in ServerEvents.recipes gaf GTItems.ELECTRIC_MOTOR_LV.getId().toString() de waarde `gtceu:lv_electric_motor` en Item.exists(id) gaf true. Dit bevestigt toegang tot dit veld, niet tot alle methoden. Geen recepten gewijzigd. KubeJS: 0 scriptfouten.
+
+## Bekende serverfouten — 29 december 2026
+
+- Nick accepteert drie `RuntimeDistCleaner`-meldingen op de dedicated server: `GuiGraphics`, `ClientLevel` en `WorldSceneRenderer`, telkens alleen als Rhino ze veroorzaakt bij een GTCEu- of LDLib-klasse. Elke andere ERROR of FATAL blijft blokkeren; `development/check_server.py` controleert dat. De meldingen worden niet onderdrukt.
+- Reden: GTCEu 7.5.3, KubeJS 2001.6.5-build.26 en Rhino 2001.2.3-build.10 zijn de nieuwste stabiele versies, en de client-verwijzing staat ook nog in de 1.20.1-broncode van GTCEu.
+- Gevolg: van klassen als `GTItems` kunnen serverscripts de methoden niet aanroepen. Velden werken (getest met `ELECTRIC_MOTOR_LV`).
+- De client heeft op 29 december 2026 verbinding gemaakt met de dedicated server (serverlog: `joined the game`). Daarbij op de server alleen de drie bekende meldingen, geen clientfouten na het verbinden en geen KubeJS-scriptfouten. Daarmee is aan de eisen van fase 0 voldaan.

@@ -172,7 +172,7 @@ Autocrafting van Mechanisms loopt zo: Pattern Provider levert onderdelen aan de 
 
 | Fase | Wat | Klaar als |
 |---|---|---|
-| 0 | Basismods samen laten starten | Client en server starten zonder errors, en een wereld blijft na herstart werken |
+| 0 | Basismods samen laten starten | Client en server starten zonder errors (behalve de drie bekende serverfouten in `DECISIONS.md`), en een wereld blijft na herstart werken |
 | 1 | Prototype Kinetic Input Hatch | Testmultiblock draait op stress, pauzeert bij overbelasting en verliest niets na een herstart |
 | 2 | Steam t/m LV | Volledig speelbaar in survival, met quests |
 | 3 | MV | MV Mechanism volledig automatisch |
