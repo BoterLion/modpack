@@ -151,7 +151,8 @@ Autocrafting van Mechanisms loopt zo: Pattern Provider levert onderdelen aan de 
 
 ## 9. Logistiek
 
-- **HV:** belangrijke ertsaders liggen ver van de basis. Treinen vervoeren ruw erts in bulk.
+- **HV:** mijnposten. In bepaalde biomen liggen rijke aders waarop een post met één miner tientallen uren speeltijd meegaat; die zoek je op, claim je en houd je geladen. Treinen vervoeren ruw erts in bulk naar de basis.
+- **Late game:** GregTechs Bedrock Ore Miner, voor posten die nooit leeg raken.
 - **EV:** packages leveren onderdelen op bestelling tussen fabrieken.
 - **IV en hoger:** aparte fabrieken voor metaal, chemie, circuits en Mechanisms.
 - Test hoe ver spelers echt moeten reizen. Te dichtbij maakt treinen zinloos, te ver is saai.
