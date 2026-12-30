@@ -15,6 +15,9 @@
 				"Claim a free Ore Prospector in the Start Here chapter, then right-click it to see the veins around you."
 			]
 			id: "1001000100000000"
+			rewards: [
+				{ count: 5, id: "1001000100000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
 			shape: "hexagon"
 			tasks: [
 				{ id: "1001000100000101", item: "gtceu:iron_hammer", type: "item" }
@@ -32,6 +35,9 @@
 				"Shafts and cogwheels carry rotation. Every Create machine starts with them."
 			]
 			id: "1001000200000000"
+			rewards: [
+				{ count: 5, id: "1001000200000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
 			shape: "hexagon"
 			tasks: [
 				{ id: "1001000200000101", item: "create:andesite_alloy", type: "item" }
@@ -48,6 +54,9 @@
 				"A water wheel turns for free. Each machine asks for Stress: ask for more than you make and everything stops."
 			]
 			id: "1001000300000000"
+			rewards: [
+				{ count: 5, id: "1001000300000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
 			shape: "hexagon"
 			tasks: [
 				{ id: "1001000300000101", item: "create:water_wheel", type: "item" }
@@ -65,6 +74,9 @@
 				"Wires need a wire cutter, and the cutter takes a screwdriver to make."
 			]
 			id: "1001000C00000000"
+			rewards: [
+				{ count: 5, id: "1001000C00000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
 			shape: "hexagon"
 			tasks: [
 				{ id: "1001000C00000101", item: "gtceu:iron_wrench", type: "item" }
@@ -82,6 +94,9 @@
 				"Careful: never add water to a hot boiler that ran dry. It explodes."
 			]
 			id: "1001000400000000"
+			rewards: [
+				{ count: 7, id: "1001000400000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
 			shape: "hexagon"
 			tasks: [
 				{ id: "1001000400000101", item: "gtceu:bronze_ingot", type: "item" }
@@ -90,7 +105,7 @@
 			]
 			title: "Bronze Age"
 			x: 2.0d
-			y: 3.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["1001000400000000", "1001000300000000"]
@@ -98,6 +113,9 @@
 				"Iron and copper blocks can no longer be crafted by hand. The steam compressor makes them, and the press needs one."
 			]
 			id: "1001000500000000"
+			rewards: [
+				{ count: 5, id: "1001000500000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
 			shape: "hexagon"
 			tasks: [
 				{ id: "1001000500000101", item: "minecraft:iron_block", type: "item" }
@@ -114,6 +132,9 @@
 				"Wrought iron turns into steel more than twice as fast as iron. Smelt iron nuggets into wrought iron nuggets, then press nine into an ingot in the steam compressor."
 			]
 			id: "1001000600000000"
+			rewards: [
+				{ count: 7, id: "1001000600000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
 			shape: "hexagon"
 			tasks: [
 				{ id: "1001000600000101", item: "gtceu:primitive_blast_furnace", type: "item" }
@@ -129,6 +150,9 @@
 				"A furnace no longer makes glass. Grind quartz sand and flint, then use an alloy smelter with a block mold."
 			]
 			id: "1001000700000000"
+			rewards: [
+				{ count: 5, id: "1001000700000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
 			shape: "hexagon"
 			tasks: [
 				{ id: "1001000700000101", item: "minecraft:glass", type: "item" }
@@ -136,15 +160,18 @@
 			]
 			title: "Glass and Molds"
 			x: 6.0d
-			y: 4.0d
+			y: 7.0d
 		}
 		{
-			dependencies: ["1001000600000000"]
+			dependencies: ["1001000500000000"]
 			description: [
 				"Yellow pebbles on the ground mark a sulfur vein, white ones a quartz vein. Dig below them."
 				"Sulfur is for rubber, quartz for your deployer. The Nether has richer veins if you prefer."
 			]
 			id: "1001000800000000"
+			rewards: [
+				{ count: 5, id: "1001000800000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
 			shape: "hexagon"
 			tasks: [
 				{ id: "1001000800000101", item: "gtceu:raw_sulfur", type: "item" }
@@ -157,10 +184,13 @@
 		{
 			dependencies: ["1001000700000000", "1001000800000000"]
 			description: [
-				"Cables need rubber, and you need many cables. Plant several rubber trees and set up a fixed line."
-				"Extract resin into raw rubber, alloy it with sulfur, then shape plates with a plate mold."
+				"Cables need rubber. Extract sticky resin into raw rubber and alloy it with sulfur."
+				"Use a plate mold for the insulation, then wrap tin wire."
 			]
 			id: "1001000900000000"
+			rewards: [
+				{ count: 7, id: "1001000900000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
 			shape: "hexagon"
 			tasks: [
 				{ id: "1001000900000101", item: "gtceu:sticky_resin", type: "item" }
@@ -168,15 +198,18 @@
 				{ id: "1001000900000103", item: "gtceu:tin_single_cable", type: "item" }
 			]
 			title: "Rubber"
-			x: 8.0d
-			y: 4.0d
+			x: 10.0d
+			y: 6.0d
 		}
 		{
-			dependencies: ["1001000400000000"]
+			dependencies: ["1001000500000000"]
 			description: [
 				"Mix three parts copper dust with one part zinc dust, smelt it and hammer it flat. No blaze burner needed."
 			]
 			id: "1001000A00000000"
+			rewards: [
+				{ count: 5, id: "1001000A00000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
 			shape: "hexagon"
 			tasks: [
 				{ id: "1001000A00000101", item: "gtceu:brass_plate", type: "item" }
@@ -187,12 +220,15 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["1001000A00000000", "1001000800000000", "1001000500000000"]
+			dependencies: ["1001000A00000000", "1001000800000000"]
 			description: [
 				"Polish rose quartz with sand paper to make an electron tube. Press sugar cane to get the paper."
 				"A deployer uses an item the way you would: your first worker."
 			]
 			id: "1001000B00000000"
+			rewards: [
+				{ count: 7, id: "1001000B00000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
 			shape: "hexagon"
 			tasks: [
 				{ id: "1001000B00000101", item: "create:electron_tube", type: "item" }
@@ -200,7 +236,7 @@
 			]
 			title: "The Deployer"
 			x: 8.0d
-			y: 1.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["1001000400000000"]
@@ -209,6 +245,9 @@
 				"The alloy smelter joins two things into one, and shapes things with molds."
 			]
 			id: "1001000E00000000"
+			rewards: [
+				{ count: 5, id: "1001000E00000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
 			shape: "hexagon"
 			tasks: [
 				{ id: "1001000E00000101", item: "gtceu:lp_steam_forge_hammer", type: "item" }
@@ -226,6 +265,9 @@
 			]
 			id: "1001000D00000000"
 			optional: true
+			rewards: [
+				{ count: 4, id: "1001000D00000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
 			shape: "circle"
 			tasks: [
 				{ id: "1001000D00000101", item: "create:windmill_bearing", type: "item" }
@@ -243,6 +285,9 @@
 			]
 			id: "1001000F00000000"
 			optional: true
+			rewards: [
+				{ count: 4, id: "1001000F00000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
 			shape: "circle"
 			tasks: [
 				{ id: "1001000F00000101", item: "gtceu:coke_oven", type: "item" }
@@ -259,24 +304,28 @@
 				"The macerator takes two diamonds."
 			]
 			id: "1001001200000000"
+			rewards: [
+				{ count: 5, id: "1001001200000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
 			shape: "hexagon"
 			tasks: [
 				{ id: "1001001200000101", item: "gtceu:lp_steam_macerator", type: "item" }
 				{ id: "1001001200000102", item: "gtceu:wood_plate", type: "item" }
 			]
 			title: "Wood Plates"
-			x: 10.0d
-			y: 3.0d
+			x: 12.0d
+			y: 6.0d
 		}
 		{
 			dependencies: ["1001001200000000"]
 			description: [
-				"LV machines ask for circuits. Make the parts first."
-				"Vacuum tubes need a glass tube: glass dust in the alloy smelter with a ball mold."
-				"A press over a basin makes two tubes from one glass tube. Set the basin's filter to the vacuum tube, or it packs loose wires into thicker ones."
-				"The board and resistors take sticky resin, and resistors also take paper. The red alloy cables start as copper and redstone."
+				"The turbine and assembler need circuits. Shape glass dust into tubes in the alloy smelter with a ball mold."
+				"Save resin for the board and resistors, and paper for the resistors. Make red alloy from copper and redstone."
 			]
 			id: "1001001000000000"
+			rewards: [
+				{ count: 8, id: "1001001000000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
 			shape: "hexagon"
 			tasks: [
 				{ id: "1001001000000101", item: "gtceu:vacuum_tube", type: "item" }
@@ -284,23 +333,138 @@
 				{ id: "1001001000000103", item: "gtceu:basic_electronic_circuit", type: "item" }
 			]
 			title: "Your First Circuit"
-			x: 12.0d
-			y: 3.0d
+			x: 14.0d
+			y: 6.0d
 		}
 		{
-			dependencies: ["1001000900000000"]
+			dependencies: ["1001000500000000"]
 			description: [
-				"LV machines are built around this hull. It takes steel, wrought iron, tin cable and a Steam Mechanism."
-				"A press makes that Mechanism from a bronze plate, a shaft and a cogwheel in a basin."
+				"Run a mechanical press over a basin with a bronze plate, a shaft and a cogwheel."
+				"Keep making these for LV hulls and the next Mechanism."
+			]
+			id: "1001001300000000"
+			rewards: [
+				{ count: 8, id: "1001001300000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
+			shape: "hexagon"
+			tasks: [
+				{ id: "1001001300000101", item: "kubejs:steam_mechanism", type: "item" }
+			]
+			title: "Steam Mechanism"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["1001000900000000", "1001001300000000"]
+			description: [
+				"Every LV machine starts with a hull. Fit a steel casing with two wrought iron plates, a steel plate, two tin cables and a Steam Mechanism."
 			]
 			id: "1001001100000000"
+			rewards: [
+				{ count: 8, id: "1001001100000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
 			shape: "hexagon"
 			tasks: [
 				{ id: "1001001100000101", item: "gtceu:lv_machine_hull", type: "item" }
 			]
 			title: "Machine Hull"
-			x: 10.0d
+			x: 8.0d
 			y: 5.0d
+		}
+		{
+			dependencies: ["1001000400000000"]
+			description: [
+				"Save two diamonds for a miner. Add four bronze pipes and two small bronze gears to a bronze brick casing."
+				"Feed it steam over a vein while you work on the factory."
+			]
+			id: "1001001400000000"
+			optional: true
+			rewards: [
+				{ count: 5, id: "1001001400000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
+			shape: "circle"
+			tasks: [
+				{ id: "1001001400000101", item: "gtceu:lp_steam_miner", type: "item" }
+			]
+			title: "Steam Miner"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["1001000300000000"]
+			description: [
+				"Dig beneath sphalerite pebbles for zinc. You will need it for brass hands."
+			]
+			id: "1001001500000000"
+			optional: true
+			rewards: [
+				{ count: 4, id: "1001001500000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
+			shape: "circle"
+			tasks: [
+				{ id: "1001001500000101", item: "create:raw_zinc", type: "item" }
+			]
+			title: "The Zinc Vein"
+			x: 6.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["1001000100000000"]
+			description: [
+				"Plant wheat near water and bake bread before your starter food runs out."
+				"Replant the seeds for your next mining trip."
+			]
+			id: "1001001600000000"
+			optional: true
+			rewards: [
+				{ count: 3, id: "1001001600000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
+			shape: "circle"
+			tasks: [
+				{ id: "1001001600000101", item: "minecraft:wheat", type: "item" }
+				{ id: "1001001600000102", item: "minecraft:bread", type: "item" }
+			]
+			title: "A Wheat Field"
+			x: 0.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["1001000700000000"]
+			description: [
+				"Plant rubber saplings near the workshop. Resin supplies both cable insulation and circuit boards."
+			]
+			id: "1001001700000000"
+			optional: true
+			rewards: [
+				{ count: 4, id: "1001001700000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
+			shape: "circle"
+			tasks: [
+				{ id: "1001001700000101", item: "gtceu:rubber_sapling", type: "item" }
+				{ id: "1001001700000102", item: "gtceu:sticky_resin", type: "item" }
+			]
+			title: "Rubber Trees"
+			x: 8.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["1001001200000000"]
+			description: [
+				"Press a glass tube, two steel bolts and three single copper wires in a basin for two vacuum tubes instead of one."
+				"Set the basin filter to a vacuum tube so the wires do not pack together."
+			]
+			id: "1001001800000000"
+			optional: true
+			rewards: [
+				{ count: 4, id: "1001001800000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
+			shape: "circle"
+			tasks: [
+				{ count: 2L, id: "1001001800000101", item: "gtceu:vacuum_tube", type: "item" }
+			]
+			title: "Twice the Tubes"
+			x: 12.0d
+			y: 8.0d
 		}
 	]
 	title: "Steam Age"

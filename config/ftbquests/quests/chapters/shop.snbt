@@ -1,0 +1,332 @@
+{
+	default_quest_shape: ""
+	filename: "shop"
+	group: ""
+	icon: "kubejs:coin"
+	id: "1004000000000000"
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			can_repeat: true
+			description: [
+				"Keep coins in one stack. Submit one coin for automatic delivery."
+				"Separate coin stacks can buy several bundles in one click."
+			]
+			icon: "minecraft:stone_bricks"
+			id: "1004000100000000"
+			optional: true
+			rewards: [
+				{ auto: "enabled", count: 32, id: "1004000100000201", item: "minecraft:stone_bricks", team_reward: true, type: "item" }
+			]
+			shape: "circle"
+			tasks: [
+				{ consume_items: true, count: 1L, id: "1004000100000101", item: "kubejs:coin", type: "item" }
+			]
+			title: "32x Stone Bricks - 1 Coin"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			description: [
+				"Keep coins in one stack. Submit one coin for automatic delivery."
+				"Separate coin stacks can buy several bundles in one click."
+			]
+			icon: "minecraft:deepslate_tiles"
+			id: "1004000200000000"
+			optional: true
+			rewards: [
+				{ auto: "enabled", count: 16, id: "1004000200000201", item: "minecraft:deepslate_tiles", team_reward: true, type: "item" }
+			]
+			shape: "circle"
+			tasks: [
+				{ consume_items: true, count: 1L, id: "1004000200000101", item: "kubejs:coin", type: "item" }
+			]
+			title: "16x Deepslate Tiles - 1 Coin"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			description: [
+				"Keep coins in one stack. Submit one coin for automatic delivery."
+				"Separate coin stacks can buy several bundles in one click."
+			]
+			icon: "createdeco:brass_catwalk"
+			id: "1004000300000000"
+			optional: true
+			rewards: [
+				{ auto: "enabled", count: 8, id: "1004000300000201", item: "createdeco:brass_catwalk", team_reward: true, type: "item" }
+			]
+			shape: "circle"
+			tasks: [
+				{ consume_items: true, count: 1L, id: "1004000300000101", item: "kubejs:coin", type: "item" }
+			]
+			title: "8x Brass Catwalks - 1 Coin"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			description: [
+				"Keep coins in one stack. Submit one coin for automatic delivery."
+				"Separate coin stacks can buy several bundles in one click."
+			]
+			icon: "copycats:copycat_beam"
+			id: "1004000400000000"
+			optional: true
+			rewards: [
+				{ auto: "enabled", count: 8, id: "1004000400000201", item: "copycats:copycat_beam", team_reward: true, type: "item" }
+			]
+			shape: "circle"
+			tasks: [
+				{ consume_items: true, count: 1L, id: "1004000400000101", item: "kubejs:coin", type: "item" }
+			]
+			title: "8x Copycat Beams - 1 Coin"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			description: [
+				"Keep coins in one stack. Submit one coin for automatic delivery."
+				"Separate coin stacks can buy several bundles in one click."
+			]
+			icon: "another_furniture:spruce_table"
+			id: "1004000500000000"
+			optional: true
+			rewards: [
+				{ auto: "enabled", count: 1, id: "1004000500000201", item: "another_furniture:spruce_table", team_reward: true, type: "item" }
+			]
+			shape: "circle"
+			tasks: [
+				{ consume_items: true, count: 1L, id: "1004000500000101", item: "kubejs:coin", type: "item" }
+			]
+			title: "1x Spruce Table - 1 Coin"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			can_repeat: true
+			description: [
+				"Keep coins in one stack. Submit one coin for automatic delivery."
+				"Separate coin stacks can buy several bundles in one click."
+			]
+			icon: "another_furniture:spruce_chair"
+			id: "1004000600000000"
+			optional: true
+			rewards: [
+				{ auto: "enabled", count: 2, id: "1004000600000201", item: "another_furniture:spruce_chair", team_reward: true, type: "item" }
+			]
+			shape: "circle"
+			tasks: [
+				{ consume_items: true, count: 1L, id: "1004000600000101", item: "kubejs:coin", type: "item" }
+			]
+			title: "2x Spruce Chairs - 1 Coin"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			can_repeat: true
+			description: [
+				"Keep coins in one stack. Submit one coin for automatic delivery."
+				"Separate coin stacks can buy several bundles in one click."
+			]
+			icon: "another_furniture:spruce_bench"
+			id: "1004000700000000"
+			optional: true
+			rewards: [
+				{ auto: "enabled", count: 1, id: "1004000700000201", item: "another_furniture:spruce_bench", team_reward: true, type: "item" }
+			]
+			shape: "circle"
+			tasks: [
+				{ consume_items: true, count: 1L, id: "1004000700000101", item: "kubejs:coin", type: "item" }
+			]
+			title: "1x Spruce Bench - 1 Coin"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			can_repeat: true
+			description: [
+				"Keep coins in one stack. Submit one coin for automatic delivery."
+				"Separate coin stacks can buy several bundles in one click."
+			]
+			icon: "another_furniture:spruce_flower_box"
+			id: "1004000800000000"
+			optional: true
+			rewards: [
+				{ auto: "enabled", count: 2, id: "1004000800000201", item: "another_furniture:spruce_flower_box", team_reward: true, type: "item" }
+			]
+			shape: "circle"
+			tasks: [
+				{ consume_items: true, count: 1L, id: "1004000800000101", item: "kubejs:coin", type: "item" }
+			]
+			title: "2x Spruce Flower Boxes - 1 Coin"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			can_repeat: true
+			description: [
+				"Keep coins in one stack. Submit one coin for automatic delivery."
+				"Separate coin stacks can buy several bundles in one click."
+			]
+			icon: "minecraft:torch"
+			id: "1004000900000000"
+			optional: true
+			rewards: [
+				{ auto: "enabled", count: 16, id: "1004000900000201", item: "minecraft:torch", team_reward: true, type: "item" }
+			]
+			shape: "circle"
+			tasks: [
+				{ consume_items: true, count: 1L, id: "1004000900000101", item: "kubejs:coin", type: "item" }
+			]
+			title: "16x Torches - 1 Coin"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			can_repeat: true
+			description: [
+				"Keep coins in one stack. Submit one coin for automatic delivery."
+				"Separate coin stacks can buy several bundles in one click."
+			]
+			icon: "mcwlights:black_paper_lamp"
+			id: "1004000A00000000"
+			optional: true
+			rewards: [
+				{ auto: "enabled", count: 2, id: "1004000A00000201", item: "mcwlights:black_paper_lamp", team_reward: true, type: "item" }
+			]
+			shape: "circle"
+			tasks: [
+				{ consume_items: true, count: 1L, id: "1004000A00000101", item: "kubejs:coin", type: "item" }
+			]
+			title: "2x Black Paper Lamps - 1 Coin"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			can_repeat: true
+			description: [
+				"Keep coins in one stack. Submit one coin for automatic delivery."
+				"Separate coin stacks can buy several bundles in one click."
+			]
+			icon: "mcwlights:white_ceiling_light"
+			id: "1004000B00000000"
+			optional: true
+			rewards: [
+				{ auto: "enabled", count: 1, id: "1004000B00000201", item: "mcwlights:white_ceiling_light", team_reward: true, type: "item" }
+			]
+			shape: "circle"
+			tasks: [
+				{ consume_items: true, count: 1L, id: "1004000B00000101", item: "kubejs:coin", type: "item" }
+			]
+			title: "1x White Ceiling Light - 1 Coin"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			can_repeat: true
+			description: [
+				"Keep coins in one stack. Submit one coin for automatic delivery."
+				"Separate coin stacks can buy several bundles in one click."
+			]
+			icon: "mcwlights:spruce_tiki_torch"
+			id: "1004000C00000000"
+			optional: true
+			rewards: [
+				{ auto: "enabled", count: 2, id: "1004000C00000201", item: "mcwlights:spruce_tiki_torch", team_reward: true, type: "item" }
+			]
+			shape: "circle"
+			tasks: [
+				{ consume_items: true, count: 1L, id: "1004000C00000101", item: "kubejs:coin", type: "item" }
+			]
+			title: "2x Spruce Tiki Torches - 1 Coin"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			can_repeat: true
+			description: [
+				"Keep coins in one stack. Submit one coin for automatic delivery."
+				"Separate coin stacks can buy several bundles in one click."
+			]
+			icon: "minecraft:bread"
+			id: "1004000D00000000"
+			optional: true
+			rewards: [
+				{ auto: "enabled", count: 8, id: "1004000D00000201", item: "minecraft:bread", team_reward: true, type: "item" }
+			]
+			shape: "circle"
+			tasks: [
+				{ consume_items: true, count: 1L, id: "1004000D00000101", item: "kubejs:coin", type: "item" }
+			]
+			title: "8x Bread - 1 Coin"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			can_repeat: true
+			description: [
+				"Keep coins in one stack. Submit one coin for automatic delivery."
+				"Separate coin stacks can buy several bundles in one click."
+			]
+			icon: "minecraft:baked_potato"
+			id: "1004000E00000000"
+			optional: true
+			rewards: [
+				{ auto: "enabled", count: 8, id: "1004000E00000201", item: "minecraft:baked_potato", team_reward: true, type: "item" }
+			]
+			shape: "circle"
+			tasks: [
+				{ consume_items: true, count: 1L, id: "1004000E00000101", item: "kubejs:coin", type: "item" }
+			]
+			title: "8x Baked Potatoes - 1 Coin"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			can_repeat: true
+			description: [
+				"Keep coins in one stack. Submit one coin for automatic delivery."
+				"Separate coin stacks can buy several bundles in one click."
+			]
+			icon: "minecraft:cooked_beef"
+			id: "1004000F00000000"
+			optional: true
+			rewards: [
+				{ auto: "enabled", count: 4, id: "1004000F00000201", item: "minecraft:cooked_beef", team_reward: true, type: "item" }
+			]
+			shape: "circle"
+			tasks: [
+				{ consume_items: true, count: 1L, id: "1004000F00000101", item: "kubejs:coin", type: "item" }
+			]
+			title: "4x Steaks - 1 Coin"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			can_repeat: true
+			description: [
+				"Keep coins in one stack. Submit one coin for automatic delivery."
+				"Separate coin stacks can buy several bundles in one click."
+			]
+			icon: "minecraft:pumpkin_pie"
+			id: "1004001000000000"
+			optional: true
+			rewards: [
+				{ auto: "enabled", count: 4, id: "1004001000000201", item: "minecraft:pumpkin_pie", team_reward: true, type: "item" }
+			]
+			shape: "circle"
+			tasks: [
+				{ consume_items: true, count: 1L, id: "1004001000000101", item: "kubejs:coin", type: "item" }
+			]
+			title: "4x Pumpkin Pies - 1 Coin"
+			x: 6.0d
+			y: 6.0d
+		}
+	]
+	title: "Coin Shop"
+}

@@ -1,7 +1,6 @@
-# Opzet hoofdlijn: lege wereld tot eerste LV-motor en stoomturbine
+# Questlijn tot de eerste MV-schakeling
 
-Een eerste versie staat als quests in `config/ftbquests/`. Titels zijn Engels (zoals de quests), de uitleg is voor jou.
-De enige beloning is de starterkit in Start Here; andere beloningen en munten komen pas na jouw keuzes. Er zijn twee kleine zijpaden. De route komt uit de recepten; hij is niet gespeeld.
+De vijf hoofdstukken staan in `config/ftbquests/quests/chapters/`. Zeshoeken vormen de hoofdlijn, cirkels zijn optioneel. De route is nog niet gespeeld.
 
 Vooraan staat het hoofdstuk `start` (Start Here): acht vinkjes-quests met uitleg over de pack en het begin. De eerste, Welcome, geeft elke speler een volle `gtceu:prospector.lv`, een `gtceu:iron_mining_hammer`, 32 brood en 64 torches. Steam Age wacht er niet op.
 
@@ -25,13 +24,22 @@ Vooraan staat het hoofdstuk `start` (Start Here): acht vinkjes-quests met uitleg
 | 15 | The Deployer | `create:electron_tube`, `create:deployer` | Rose quartz polijsten met schuurpapier; papier komt uit de press. |
 | 16 | Wood Plates | `gtceu:lp_steam_macerator`, `gtceu:wood_plate` | De printplaat vraagt houten platen; de macerator kost 2 diamanten. |
 | 17 | Your First Circuit | `gtceu:vacuum_tube`, `gtceu:resistor`, `gtceu:basic_electronic_circuit` | De turbine en de assembler vragen circuits. |
+| 17a | Steam Mechanism | `kubejs:steam_mechanism` | Pers een bronzen plaat, shaft en cogwheel in een basin voor de hull en het LV Mechanism. |
 | 18 | Machine Hull | `gtceu:lv_machine_hull` | Staal, smeedijzer, tinkabel en een Steam Mechanism. |
-| 19 | Your First Mechanism | `kubejs:lv_mechanism` | Sequenced assembly: steel plate, Steam Mechanism, shaft, cogwheel, press. Uitleggen waarom: elke tier heeft zijn eigen Mechanism. |
+| 19 | LV Mechanism | `kubejs:lv_mechanism` | Sequenced assembly: steel plate, Steam Mechanism, shaft, cogwheel, press. Uitleggen waarom: elke tier heeft zijn eigen Mechanism. |
 | 20 | The LV Motor | `gtceu:lv_electric_motor` | Eerste motor met ijzeren staven (magnetisch staal komt pas later). Zet de Mechanism-lijn zo dat hij blijft draaien. |
 | 21 | First Power | `gtceu:lv_steam_turbine` | Turbine vraagt 2 motoren. De assembler daarna vraagt er 10: maak die lijn dus meteen goed. |
 
+## Zijpaden, LV en munten
+
+- Steam heeft ook zijpaden voor de stoomminer, zinkader, akker, rubberbomen en dubbele vacuumbuizen. De laatste vraagt twee buizen. De itemtaak controleert de opbrengst, niet de bouwmethode.
+- Na First Power komen de assembler, draad en ertsverwerking samen bij printplaten en diodes. Ready for MV vraagt de eerste goede elektronische schakeling. De bandlijn, kabels, brander, buigmachine, draaibank, batterijbuffer en mijnpost zijn optioneel.
+- Steam en LV geven elk teamlid samen 250 munten. Exploring geeft nog 43 voor vijf bezoeken. Thornborn Towers telt ook als algemene kerker. Nieuwe bouwwerken verschijnen alleen in nieuwe chunks.
+- Coin Shop heeft vier rijen voor bouw, meubels, licht en eten. Een munt koopt een hele bundel, want FTB Quests accepteert ook deelbetalingen. De teambeloning gaat automatisch naar de betaler en de taak wordt direct gereset. Houd munten in dezelfde stapel om meerdere aankopen per klik te voorkomen.
+
 ## Aandachtspunten voor het testen
 
-- De eerste turbine en assembler samen vragen 12 Mechanisms. Als dat alleen wachten is, is het te duur (ontwerp §10).
+- Test met twee spelers, losse stapels en een volle inventaris. Controleer ook bestaande voortgang en de structuurdetectie.
+- De eerste turbine en assembler samen vragen 12 LV Mechanisms. Als dat alleen wachten is, is het te duur (ontwerp §10).
 - Rubber is volgens het onderzoek het langste stuk: ongeveer 70 rubberen platen voor turbine en assembler.
 - Belts vragen gedroogde kelp, dus een oceaan. Sequenced assembly werkt ook op een depot.

@@ -8,17 +8,20 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["1001000B00000000", "1001000500000000", "1001000600000000"]
+			dependencies: ["1001000B00000000", "1001001300000000", "1001000600000000"]
 			description: [
-				"Every tier has its own Mechanism, and only Create can make it."
-				"Send a steel plate past three deployers, holding a Steam Mechanism, a shaft and a cogwheel, in that order. Finish with a press."
+				"Start with a steel plate. Deploy a Steam Mechanism, a shaft and a cogwheel in order, then press once."
+				"Each LV motor needs one. A depot works before you have belts."
 			]
 			id: "1002000100000000"
+			rewards: [
+				{ count: 8, id: "1002000100000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
 			shape: "hexagon"
 			tasks: [
 				{ id: "1002000100000101", item: "kubejs:lv_mechanism", type: "item" }
 			]
-			title: "Your First Mechanism"
+			title: "LV Mechanism"
 			x: 0.0d
 			y: 0.0d
 		}
@@ -29,6 +32,9 @@
 				"Use iron rods for the first ones. Build your Mechanism line so it keeps running."
 			]
 			id: "1002000200000000"
+			rewards: [
+				{ count: 8, id: "1002000200000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
 			shape: "hexagon"
 			tasks: [
 				{ id: "1002000200000101", item: "gtceu:lv_electric_motor", type: "item" }
@@ -44,12 +50,291 @@
 				"The assembler that follows needs ten motors, so make the line comfortable now."
 			]
 			id: "1002000300000000"
+			rewards: [
+				{ count: 15, id: "1002000300000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
 			shape: "hexagon"
 			tasks: [
 				{ id: "1002000300000101", item: "gtceu:lv_steam_turbine", type: "item" }
 			]
 			title: "First Power"
 			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1002000100000000"]
+			description: [
+				"Dry kelp for belts and andesite funnels. Feed steel plates from a chest onto the belt."
+				"Stock the three deployers separately and collect the finished parts after the press."
+			]
+			id: "1002000400000000"
+			optional: true
+			rewards: [
+				{ count: 5, id: "1002000400000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
+			shape: "circle"
+			tasks: [
+				{ id: "1002000400000101", item: "create:belt_connector", type: "item" }
+				{ id: "1002000400000102", item: "create:andesite_funnel", type: "item" }
+				{ id: "1002000400000103", item: "create:deployer", type: "item" }
+			]
+			title: "Keep the Line Moving"
+			x: 2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["1002000100000000"]
+			description: [
+				"Combine an LV Mechanism with four iron plates and netherrack. Catch a blaze in the Nether for stronger boiler heat."
+			]
+			id: "1002000500000000"
+			optional: true
+			rewards: [
+				{ count: 4, id: "1002000500000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
+			shape: "circle"
+			tasks: [
+				{ id: "1002000500000101", item: "create:empty_blaze_burner", type: "item" }
+			]
+			title: "Empty Blaze Burner"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["1002000200000000"]
+			description: [
+				"Press rubber ingots directly into plates to free up the alloy smelter."
+				"In a basin, press two rubber plates with one tin or copper plate for two matching cables."
+			]
+			id: "1002000600000000"
+			optional: true
+			rewards: [
+				{ count: 4, id: "1002000600000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
+			shape: "circle"
+			tasks: [
+				{ id: "1002000600000101", item: "gtceu:rubber_plate", type: "item" }
+				{ id: "1002000600000102", item: "gtceu:tin_single_cable", type: "item" }
+				{ id: "1002000600000103", item: "gtceu:copper_single_cable", type: "item" }
+			]
+			title: "Rubber and Cables"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["1002000300000000"]
+			description: [
+				"One raw iron gives two crushed ores. Wash both before grinding again to get more from each trip."
+			]
+			id: "1002000700000000"
+			rewards: [
+				{ count: 5, id: "1002000700000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
+			shape: "hexagon"
+			tasks: [
+				{ id: "1002000700000101", item: "gtceu:lv_macerator", type: "item" }
+			]
+			title: "Double Your Ore"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["1002000700000000"]
+			description: [
+				"Use water and circuit 1 on crushed iron for purified ore and a chance at nickel dust."
+				"Macerate the washed ore into pure dust for the centrifuge."
+			]
+			id: "1002000800000000"
+			rewards: [
+				{ count: 5, id: "1002000800000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
+			shape: "hexagon"
+			tasks: [
+				{ id: "1002000800000101", item: "gtceu:lv_ore_washer", type: "item" }
+			]
+			title: "Wash the Ore"
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["1002000800000000"]
+			description: [
+				"Spin pure iron dust for iron dust and a chance at tin. Pure sphalerite dust can give gallium."
+				"Spin sticky resin for glue and raw rubber. Save the glue for boards."
+			]
+			id: "1002000900000000"
+			rewards: [
+				{ count: 6, id: "1002000900000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
+			shape: "hexagon"
+			tasks: [
+				{ id: "1002000900000101", item: "gtceu:lv_centrifuge", type: "item" }
+			]
+			title: "Spin Out the Extras"
+			x: 10.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["1002000300000000"]
+			description: [
+				"Two robot arms and two conveyors take ten motors in all. Add a hull, two LV circuits and two tin cables."
+				"The assembler makes the boards and diodes you need for MV."
+			]
+			id: "1002000A00000000"
+			rewards: [
+				{ count: 10, id: "1002000A00000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
+			shape: "hexagon"
+			tasks: [
+				{ id: "1002000A00000101", item: "gtceu:lv_assembler", type: "item" }
+			]
+			title: "LV Assembler"
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1002000300000000"]
+			description: [
+				"Use circuit 1 for two wires per copper ingot. Switch to 3 for eight fine wires for diodes."
+			]
+			id: "1002000B00000000"
+			rewards: [
+				{ count: 5, id: "1002000B00000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
+			shape: "hexagon"
+			tasks: [
+				{ id: "1002000B00000101", item: "gtceu:lv_wiremill", type: "item" }
+			]
+			title: "More Wire"
+			x: 8.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["1002000B00000000"]
+			description: [
+				"Use circuit 1 to turn each steel ingot into a plate. That saves steel on every Mechanism."
+			]
+			id: "1002000C00000000"
+			optional: true
+			rewards: [
+				{ count: 4, id: "1002000C00000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
+			shape: "circle"
+			tasks: [
+				{ id: "1002000C00000101", item: "gtceu:lv_bender", type: "item" }
+			]
+			title: "One Ingot, One Plate"
+			x: 8.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["1002000B00000000"]
+			description: [
+				"Turn an iron ingot into a rod and two small piles of iron dust. Save the dust for the next batch of motors."
+			]
+			id: "1002000D00000000"
+			optional: true
+			rewards: [
+				{ count: 4, id: "1002000D00000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
+			shape: "circle"
+			tasks: [
+				{ id: "1002000D00000101", item: "gtceu:lv_lathe", type: "item" }
+			]
+			title: "Rods for Motors"
+			x: 6.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["1002000300000000"]
+			description: [
+				"Combine a wooden chest, four quadruple tin wires and a hull. Add charged LV batteries to cover gaps in steam power."
+			]
+			id: "1002000E00000000"
+			optional: true
+			rewards: [
+				{ count: 4, id: "1002000E00000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
+			shape: "circle"
+			tasks: [
+				{ id: "1002000E00000101", item: "gtceu:lv_battery_buffer_4x", type: "item" }
+			]
+			title: "Battery Buffer"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["1002000700000000"]
+			description: [
+				"Use quartzite for the sensor and set aside three motors. Take the miner, power and storage to a vein."
+				"Keep the site loaded with FTB Chunks while you work at home."
+			]
+			id: "1002000F00000000"
+			optional: true
+			rewards: [
+				{ count: 5, id: "1002000F00000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
+			shape: "circle"
+			tasks: [
+				{ id: "1002000F00000101", item: "gtceu:lv_miner", type: "item" }
+			]
+			title: "First Outpost"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["1002001100000000", "1002000B00000000"]
+			description: [
+				"Centrifuge realgar dust for arsenic. Mix it with gallium on circuit 1 and split the dust into small piles."
+				"Extract glass into fluid. Assemble 144 mB with four fine copper wires and one small pile of gallium arsenide for a diode."
+			]
+			id: "1002001000000000"
+			rewards: [
+				{ count: 7, id: "1002001000000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
+			shape: "hexagon"
+			tasks: [
+				{ id: "1002001000000101", item: "gtceu:lv_mixer", type: "item" }
+				{ id: "1002001000000102", item: "gtceu:lv_extractor", type: "item" }
+				{ id: "1002001000000103", item: "gtceu:diode", type: "item" }
+			]
+			title: "Diodes"
+			x: 14.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1002000900000000", "1002000A00000000"]
+			description: [
+				"Assemble wood dust with 50 mB of glue on circuit 1. Surround the board with eight silver wires for the next circuit."
+			]
+			id: "1002001100000000"
+			rewards: [
+				{ count: 6, id: "1002001100000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
+			shape: "hexagon"
+			tasks: [
+				{ id: "1002001100000101", item: "gtceu:phenolic_printed_circuit_board", type: "item" }
+			]
+			title: "Phenolic Boards"
+			x: 12.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["1002001000000000"]
+			description: [
+				"Combine a printed phenolic board with three basic circuits, two diodes, two copper wires and a steel plate."
+				"This is your first MV circuit. Keep the LV lines running to make more."
+			]
+			id: "1002001200000000"
+			rewards: [
+				{ count: 15, id: "1002001200000201", item: "kubejs:coin", team_reward: false, type: "item" }
+			]
+			shape: "hexagon"
+			tasks: [
+				{ id: "1002001200000101", item: "gtceu:good_electronic_circuit", type: "item" }
+			]
+			title: "Ready for MV"
+			x: 16.0d
 			y: 0.0d
 		}
 	]

@@ -313,6 +313,38 @@ def quests_are_sound():
     return bool(chapters) and not problems
 
 
+SHOP_MODS = {'minecraft', 'createdeco', 'copycats', 'mcwroofs', 'mcwwindows', 'mcwlights', 'another_furniture'}
+
+
+def shop_sells_only_building_and_comfort():
+    """Coins never buy ore, metal, parts, circuits or Mechanisms (DECISIONS.md), and every offer really costs coins."""
+    chapter = (RUN / 'config' / 'ftbquests' / 'quests' / 'chapters' / 'shop.snbt').read_text(encoding='utf-8')
+    forge = EXPORT / 'tags' / 'minecraft' / 'item' / 'forge'
+    material = {item for kind in ('ingots', 'nuggets', 'plates', 'dusts', 'gems', 'ores', 'raw_materials', 'storage_blocks')
+                for file in (forge / kind).rglob('*.json') for item in json.loads(file.read_text(encoding='utf-8'))}
+    offers = re.findall(r'^\t\t\{$(.*?)^\t\t\}$', chapter, re.M | re.S)
+    problems = []
+    if len(offers) != len(re.findall(r'\btasks:', chapter)):
+        problems.append('an offer is laid out differently, so it was not checked')
+    for offer in offers:
+        title = re.search(r'title: "([^"]*)"', offer)[1]
+        rewards = re.search(r'^\t\t\trewards: \[(.*?)^\t\t\t\]', offer, re.M | re.S)
+        tasks = re.search(r'^\t\t\ttasks: \[(.*?)^\t\t\t\]', offer, re.M | re.S)
+        sold = re.findall(r'\b(?:item|id): "([^"]*:[^"]*)"', rewards[1]) if rewards else []
+        paid = re.findall(r'\bitem: "([^"]*)"', tasks[1]) if tasks else []
+        # One task, so the coins and consume_items belong together; only items, because a command could give anything.
+        if (not sold or paid != ['kubejs:coin'] or 'consume_items: true' not in tasks[1]
+                or re.findall(r'\btype: "([^"]*)"', tasks[1]) != ['item']
+                or set(re.findall(r'\btype: "([^"]*)"', rewards[1])) != {'item'}):
+            problems.append(f'{title}: must take coins in its only task and give only items')
+        problems += [f'{title}: sells {i}' for i in sold if i.split(':')[0] not in SHOP_MODS or i in material
+                     # Create Deco leaves its own metal out of the forge tags.
+                     or re.search('_(ingot|nugget|sheet|coin|coinstack)$', i)]
+    for problem in problems[:8]:
+        print(f'  {problem}')
+    return bool(material) and bool(offers) and not problems
+
+
 # (description, check) pairs; each feature adds its own. A check returns True when the pack is right.
 CHECKS = [
     ('every LV motor recipe needs the LV Mechanism', lv_motors_need_the_mechanism),
@@ -329,6 +361,7 @@ CHECKS = [
     ('the blaze burner asks for the LV Mechanism', blaze_burner_waits_for_the_mechanism),
     ('superheating waits for HV', superheating_waits_for_hv),
     ('raw zinc doubles in a macerator, like other ores', raw_zinc_doubles_like_other_ores),
+    ('the shop takes coins and sells only building blocks and comfort', shop_sells_only_building_and_comfort),
     ('the quests load completely and point at things that exist', quests_are_sound),
 ]
 
