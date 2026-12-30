@@ -1,4 +1,4 @@
-"""Start a throwaway server with the repository's kubejs/, export every recipe and check the result.
+"""Start a throwaway server with the repository's scripts and quests, export every recipe and check the result.
 
 Uses the mods, libraries and config of development/server; the world is thrown away each run.
 Usage: python -I -B development/check_kubejs.py
@@ -6,6 +6,7 @@ Usage: python -I -B development/check_kubejs.py
 import json
 import os
 import pathlib
+import re
 import runpy
 import shutil
 import subprocess
@@ -35,7 +36,8 @@ def prepare():
         shutil.copy(jar, RUN / 'mods')
     for folder in ('config', 'defaultconfigs'):
         if (SERVER / folder).is_dir():
-            shutil.copytree(SERVER / folder, RUN / folder)
+            # Quests come from the repository only; the test server's synced copy would collide with them.
+            shutil.copytree(SERVER / folder, RUN / folder, ignore=shutil.ignore_patterns('ftbquests'))
     shutil.copy(SERVER / 'eula.txt', RUN)
     (RUN / 'server.properties').write_text(
         'server-ip=127.0.0.1\nserver-port=0\nonline-mode=true\nlevel-type=minecraft\\:flat\ngenerate-structures=false\n'
@@ -226,6 +228,30 @@ def brass_advancement_takes_any_brass():
         {'tag': 'forge:ingots/brass'}]
 
 
+def quests_are_sound():
+    """FTB Quests drops unknown items, dependencies and IDs without a word, so look for them here."""
+    chapters = {f.stem: f.read_text(encoding='utf-8')
+                for f in (RUN / 'config' / 'ftbquests' / 'quests' / 'chapters').glob('*.snbt')}
+    text = '\n'.join(chapters.values())
+    ids = re.findall(r'\bid: "([^"]*)"', text)
+    task_ids = {i for block in re.findall(r'tasks: \[(.*?)\]', text, re.S) for i in re.findall(r'\bid: "([^"]*)"', block)}
+    chapter_ids = {i for c in chapters.values() for i in re.findall(r'^\tid: "([^"]*)"', c, re.M)}
+    quest_ids = set(ids) - task_ids - chapter_ids
+    needed = {d for block in re.findall(r'dependencies: \[(.*?)\]', text, re.S) for d in re.findall(r'"([^"]*)"', block)}
+    known = set(json.loads((EXPORT / 'registries' / 'item.json').read_text(encoding='utf-8')))
+    problems = [f'duplicate or malformed id {i}' for i in set(ids) if ids.count(i) > 1 or not re.fullmatch('[0-7][0-9A-F]{15}', i)]
+    problems += [f'dependency on no quest: {d}' for d in needed - quest_ids]
+    problems += [f'unknown item: {i}' for i in set(re.findall(r'\b(?:item|icon): "([^"]*)"', text)) - known]
+    problems += [f'filename does not match {name}' for name, c in chapters.items() if f'filename: "{name}"' not in c]
+    log = (RUN / 'logs' / 'latest.log').read_text(encoding='utf-8', errors='replace')
+    loaded = re.search(r'Loaded \d+ chapter groups, (\d+) chapters, (\d+) quests', log)
+    if not loaded or (int(loaded[1]), int(loaded[2])) != (len(chapters), len(quest_ids)):
+        problems.append(f'FTB Quests loaded {loaded[0] if loaded else "nothing"}; expected {len(chapters)} chapters, {len(quest_ids)} quests')
+    for problem in problems[:8]:
+        print(f'  {problem}')
+    return bool(chapters) and not problems
+
+
 # (description, check) pairs; each feature adds its own. A check returns True when the pack is right.
 CHECKS = [
     ('every LV motor recipe needs the LV Mechanism', lv_motors_need_the_mechanism),
@@ -237,6 +263,7 @@ CHECKS = [
     ("GregTech's flour is flour to Create", flour_from_gregtech_works_in_create_dough),
     ('Create recipes still accept either mod through tags', create_recipes_still_take_both_mods_items),
     ("Create's brass advancement accepts GregTech's brass", brass_advancement_takes_any_brass),
+    ('the quests load completely and point at things that exist', quests_are_sound),
 ]
 
 

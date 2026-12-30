@@ -1,0 +1,57 @@
+{
+	default_quest_shape: ""
+	filename: "lv"
+	group: ""
+	icon: "kubejs:lv_mechanism"
+	id: "1002000000000000"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["1001000B00000000", "1001000500000000", "1001000600000000"]
+			description: [
+				"Every tier has its own Mechanism, and only Create can make it."
+				"Send a steel plate past a deployer with a shaft, a deployer with a cogwheel and a press."
+			]
+			id: "1002000100000000"
+			shape: "hexagon"
+			tasks: [
+				{ id: "1002000100000101", item: "kubejs:lv_mechanism", type: "item" }
+			]
+			title: "Your First Mechanism"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1002000100000000", "1001000900000000"]
+			description: [
+				"Every machine part of this tier holds a motor, and every motor holds a Mechanism."
+				"Use iron rods for the first ones. Build your Mechanism line so it keeps running."
+			]
+			id: "1002000200000000"
+			shape: "hexagon"
+			tasks: [
+				{ id: "1002000200000101", item: "gtceu:lv_electric_motor", type: "item" }
+			]
+			title: "The LV Motor"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1002000200000000"]
+			description: [
+				"Steam becomes EU. The turbine needs two motors."
+				"The assembler that follows needs ten, so make the line comfortable now."
+			]
+			id: "1002000300000000"
+			shape: "hexagon"
+			tasks: [
+				{ id: "1002000300000101", item: "gtceu:lv_steam_turbine", type: "item" }
+			]
+			title: "First Power"
+			x: 4.0d
+			y: 0.0d
+		}
+	]
+	title: "Low Voltage"
+}

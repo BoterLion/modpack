@@ -1,0 +1,186 @@
+{
+	default_quest_shape: ""
+	filename: "steam"
+	group: ""
+	icon: "create:cogwheel"
+	id: "1001000000000000"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"Small rocks on the ground mark the ore veins below them."
+				"GregTech tools are part of many recipes, so make these three before anything else."
+			]
+			id: "1001000100000000"
+			shape: "hexagon"
+			tasks: [
+				{ id: "1001000100000101", item: "gtceu:iron_hammer", type: "item" }
+				{ id: "1001000100000102", item: "gtceu:iron_file", type: "item" }
+				{ id: "1001000100000103", item: "gtceu:iron_saw", type: "item" }
+			]
+			title: "Tools First"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1001000100000000"]
+			description: [
+				"Andesite alloy needs iron nuggets. Cut an ingot with your saw, or use zinc instead."
+				"Shafts and cogwheels carry rotation. Every Create machine starts with them."
+			]
+			id: "1001000200000000"
+			shape: "hexagon"
+			tasks: [
+				{ id: "1001000200000101", item: "create:andesite_alloy", type: "item" }
+				{ id: "1001000200000102", item: "create:shaft", type: "item" }
+				{ id: "1001000200000103", item: "create:cogwheel", type: "item" }
+			]
+			title: "Something That Turns"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1001000200000000"]
+			description: [
+				"A water wheel turns for free. Each machine asks for Stress: ask for more than you make and everything stops."
+			]
+			id: "1001000300000000"
+			shape: "hexagon"
+			tasks: [
+				{ id: "1001000300000101", item: "create:water_wheel", type: "item" }
+				{ id: "1001000300000102", item: "create:millstone", type: "item" }
+				{ id: "1001000300000103", item: "create:depot", type: "item" }
+			]
+			title: "Free Rotation"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1001000100000000"]
+			description: [
+				"Steam machines are your first automation."
+				"Careful: never add water to a hot boiler that ran dry. It explodes."
+			]
+			id: "1001000400000000"
+			shape: "hexagon"
+			tasks: [
+				{ id: "1001000400000101", item: "gtceu:bronze_ingot", type: "item" }
+				{ id: "1001000400000102", item: "gtceu:lp_steam_solid_boiler", type: "item" }
+				{ id: "1001000400000103", item: "gtceu:lp_steam_compressor", type: "item" }
+			]
+			title: "Bronze Age"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["1001000400000000", "1001000300000000"]
+			description: [
+				"Iron and copper blocks can no longer be crafted by hand. The steam compressor makes them, and the press needs one."
+			]
+			id: "1001000500000000"
+			shape: "hexagon"
+			tasks: [
+				{ id: "1001000500000101", item: "minecraft:iron_block", type: "item" }
+				{ id: "1001000500000102", item: "create:mechanical_press", type: "item" }
+			]
+			title: "Blocks Need a Machine"
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["1001000400000000"]
+			description: [
+				"The primitive blast furnace burns coal directly and it is slow. Keep it running: you will need a lot of steel."
+			]
+			id: "1001000600000000"
+			shape: "hexagon"
+			tasks: [
+				{ id: "1001000600000101", item: "gtceu:primitive_blast_furnace", type: "item" }
+				{ id: "1001000600000102", item: "gtceu:steel_ingot", type: "item" }
+			]
+			title: "Steel"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["1001000600000000"]
+			description: [
+				"A furnace no longer makes glass. Grind quartz sand and flint, then use an alloy smelter with a block mold."
+			]
+			id: "1001000700000000"
+			shape: "hexagon"
+			tasks: [
+				{ id: "1001000700000101", item: "minecraft:glass", type: "item" }
+				{ id: "1001000700000102", item: "gtceu:lp_steam_extractor", type: "item" }
+			]
+			title: "Glass and Molds"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["1001000600000000"]
+			description: [
+				"Flint and steel now needs real steel."
+				"Bring back sulfur for rubber and quartz for your deployer."
+			]
+			id: "1001000800000000"
+			shape: "hexagon"
+			tasks: [
+				{ id: "1001000800000101", item: "gtceu:raw_sulfur", type: "item" }
+				{ id: "1001000800000102", item: "gtceu:raw_nether_quartz", type: "item" }
+			]
+			title: "Into the Nether"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["1001000700000000", "1001000800000000"]
+			description: [
+				"Cables need rubber, and you need many cables. Plant several rubber trees and set up a fixed line."
+			]
+			id: "1001000900000000"
+			shape: "hexagon"
+			tasks: [
+				{ id: "1001000900000101", item: "gtceu:sticky_resin", type: "item" }
+				{ id: "1001000900000102", item: "gtceu:rubber_plate", type: "item" }
+				{ id: "1001000900000103", item: "gtceu:tin_single_cable", type: "item" }
+			]
+			title: "Rubber"
+			x: 8.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["1001000400000000"]
+			description: [
+				"Mix copper dust with zinc dust, smelt it and hammer it flat. No blaze burner needed."
+			]
+			id: "1001000A00000000"
+			shape: "hexagon"
+			tasks: [
+				{ id: "1001000A00000101", item: "gtceu:brass_plate", type: "item" }
+				{ id: "1001000A00000102", item: "create:brass_hand", type: "item" }
+			]
+			title: "Brass by Hand"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1001000A00000000", "1001000800000000"]
+			description: [
+				"Polish rose quartz with sand paper to make an electron tube."
+				"A deployer uses an item the way you would: your first worker."
+			]
+			id: "1001000B00000000"
+			shape: "hexagon"
+			tasks: [
+				{ id: "1001000B00000101", item: "create:electron_tube", type: "item" }
+				{ id: "1001000B00000102", item: "create:deployer", type: "item" }
+			]
+			title: "The Deployer"
+			x: 8.0d
+			y: 1.0d
+		}
+	]
+	title: "Steam Age"
+}

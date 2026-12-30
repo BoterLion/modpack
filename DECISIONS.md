@@ -76,3 +76,5 @@
 - Niet veranderd: gemalen ijzer, koper en goud houden Create's eigen waslijn. Gemalen goud van GregTech wassen zou kwarts zonder Nether geven, en die keuze is aan de gebruiker.
 - Open: zinc verdubbelt nergens, omdat GregTech-machines Create's raw zinc niet kennen.
 - Create's advancement voor brass is overschreven (`kubejs/data/create/advancements/brass.json`) zodat elke brass ingot telt.
+- Quests: eerste versie van de hoofdlijn (hoofdstukken `steam` en `lv`, 14 quests) in `config/ftbquests/`, zonder beloningen. Teksten en volgorde zijn een voorstel; munten, winkel en zijpaden wachten op de keuzes over de speelloop. Opzet: `docs/questlijn-opzet.md`.
+- `sync.py` zet ook de quests in de game. Is een bestand daar gewijzigd (quest-editor), dan stopt hij in plaats van het te overschrijven of te verwijderen.
