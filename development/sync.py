@@ -25,8 +25,6 @@ def sync(target, source=ROOT):
     target = pathlib.Path(target).resolve()
     manifest = target / MANIFEST
     old = json.loads(manifest.read_text(encoding='utf-8')) if manifest.exists() else {}
-    if isinstance(old, list):
-        old = dict.fromkeys(old)  # written before hashes were recorded
     files = {path.relative_to(source).as_posix(): path
              for top in MANAGED for path in (source / top).rglob('*') if path.is_file()}
     foreign = [rel for rel, path in files.items()

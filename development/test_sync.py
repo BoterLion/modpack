@@ -63,9 +63,13 @@ with tempfile.TemporaryDirectory() as tmp:
     edited.unlink()
     sync(game, repo)
 
-    # A manifest from before hashes were recorded still works.
+    # A manifest without hashes (the format of one evening) stops the sync instead of overwriting blindly.
     (game / '.modpack-sync.json').write_text('["kubejs/server_scripts/a.js"]')
-    assert sync(game, repo)[0] == 1
+    try:
+        sync(game, repo)
+        raise AssertionError('synced without knowing what was edited')
+    except AttributeError:
+        pass
 
     # A tampered manifest must not reach outside the game folder.
     (game / '.modpack-sync.json').write_text('{"../outside.txt": null}')
