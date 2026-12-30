@@ -1,11 +1,14 @@
 # Opzet hoofdlijn: lege wereld tot eerste LV-motor en stoomturbine
 
-Een eerste versie staat als quests in `config/ftbquests/`, zonder beloningen. Titels zijn Engels (zoals de quests), de uitleg is voor jou.
-Beloningen en munten komen pas na jouw keuzes; er zijn twee kleine zijpaden. De route komt uit de recepten; hij is niet gespeeld.
+Een eerste versie staat als quests in `config/ftbquests/`. Titels zijn Engels (zoals de quests), de uitleg is voor jou.
+De enige beloning is de gratis Ore Prospector; andere beloningen en munten komen pas na jouw keuzes. Er zijn twee kleine zijpaden. De route komt uit de recepten; hij is niet gespeeld.
+
+Vooraan staat het hoofdstuk `start` (Start Here): acht vinkjes-quests met uitleg over de pack en het begin. De eerste, Welcome, geeft elke speler één volle `gtceu:prospector.lv`. Steam Age wacht er niet op.
+
 
 | # | Titel | Doel (item-ID) | Wat de quest moet uitleggen |
 |---|---|---|---|
-| 1 | Tools First | `gtceu:iron_hammer`, `gtceu:iron_file`, `gtceu:iron_saw` | Ertsaders vind je aan de steentjes op de grond. GregTech-gereedschap heb je overal voor nodig. |
+| 1 | Tools First | `gtceu:iron_hammer`, `gtceu:iron_file`, `gtceu:iron_saw` | Ertsaders vind je aan de steentjes op de grond of met de Ore Prospector uit het hoofdstuk Start Here. GregTech-gereedschap heb je overal voor nodig. |
 | 2 | Something That Turns | `create:andesite_alloy`, `create:shaft`, `create:cogwheel` | IJzeren nuggets maak je nu met de zaag (of via zink). Zonder deze hint lijkt andesite alloy kapot. |
 | 3 | Free Rotation | `create:water_wheel`, `create:millstone`, `create:depot` | Stress: wat levert een waterrad, wat vraagt een machine. |
 | 4 | Wrench and Cutter | `gtceu:iron_wrench`, `gtceu:iron_wire_cutter` | Boilers en leidingen vragen een wrench. |
@@ -16,7 +19,7 @@ Beloningen en munten komen pas na jouw keuzes; er zijn twee kleine zijpaden. De 
 | 9 | Catch the Wind (zijpad) | `create:windmill_bearing`, `create:white_sail` | Meer stress; minimaal 8 zeilen. |
 | 10 | Coke Oven (zijpad) | `gtceu:coke_oven`, `gtceu:coke_gem` | Cokes maakt staal sneller dan kool. |
 | 11 | Glass and Molds | `minecraft:glass`, `gtceu:lp_steam_extractor` | Glas komt niet meer uit de oven: kwartszand, flint en een alloy smelter met blokmal. |
-| 12 | Into the Nether | `gtceu:raw_sulfur`, `gtceu:raw_nether_quartz` | Flint and steel vraagt staal. Zwavel is voor rubber, kwarts voor de deployer (zie keuze 5). |
+| 12 | Sulfur and Quartz | `gtceu:raw_sulfur`, `gtceu:raw_nether_quartz` | Gele en witte steentjes wijzen de aders in de gewone wereld aan. Zwavel is voor rubber, kwarts voor de deployer. De Nether mag, maar hoeft niet. |
 | 13 | Rubber | `gtceu:sticky_resin`, `gtceu:rubber_plate`, `gtceu:tin_single_cable` | Dit is de grote vroege klus. Zet meerdere rubberbomen en een vaste lijn op. |
 | 14 | Brass by Hand | `gtceu:brass_plate`, `create:brass_hand` | 3 koperstof op 1 zinkstof mengen, smelten, pletten. Geen blaze burner nodig. |
 | 15 | The Deployer | `create:electron_tube`, `create:deployer` | Rose quartz polijsten met schuurpapier; papier komt uit de press. |

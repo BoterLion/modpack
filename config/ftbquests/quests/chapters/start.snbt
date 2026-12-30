@@ -1,0 +1,145 @@
+{
+	default_quest_shape: ""
+	filename: "start"
+	group: ""
+	icon: "minecraft:book"
+	id: "1000000000000000"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"This pack joins GregTech and Create. GregTech makes the materials, Create turns them into Mechanisms."
+				"Tick this quest and claim your Ore Prospector. It comes fully charged, one for every player."
+			]
+			id: "1000000100000000"
+			rewards: [
+				{
+					id: "1000000100000201"
+					item: { Count: 1b, id: "gtceu:prospector.lv", tag: { Charge: 100000L } }
+					team_reward: false
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{ id: "1000000100000101", type: "checkmark" }
+			]
+			title: "Welcome"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1000000100000000"]
+			description: [
+				"Every tier has its own Mechanism. Only Create can make it, and that tier's electric motor needs it."
+				"Create machines turn and ask for Stress. GregTech machines run on steam at first, later on EU."
+			]
+			id: "1000000200000000"
+			shape: "hexagon"
+			tasks: [
+				{ id: "1000000200000101", type: "checkmark" }
+			]
+			title: "Two Mods, One Factory"
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["1000000100000000"]
+			description: [
+				"Pebbles on the ground mark the ore vein below them. Right-click your Ore Prospector to see the ores around you."
+				"Yellow pebbles are sulfur, white ones nether quartz. Both veins form in the overworld here, so you do not need the Nether for them."
+				"Only new chunks have these two veins."
+			]
+			id: "1000000300000000"
+			shape: "hexagon"
+			tasks: [
+				{ id: "1000000300000101", type: "checkmark" }
+			]
+			title: "Finding Ore"
+			x: 2.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["1000000100000000"]
+			description: [
+				"Cutting an iron ingot into nuggets takes a GregTech saw. Andesite alloy also works with zinc nuggets."
+				"Iron and copper blocks cannot be crafted by hand. The steam compressor makes them."
+				"A furnace no longer makes glass."
+			]
+			id: "1000000400000000"
+			shape: "hexagon"
+			tasks: [
+				{ id: "1000000400000101", type: "checkmark" }
+			]
+			title: "Crafting Traps"
+			x: 2.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["1000000400000000"]
+			description: [
+				"Never give water to a hot boiler that ran dry. It explodes."
+				"A steam machine that works on items blows exhaust out of one side. Keep that spot free, or it will not run."
+				"Right-click another side with a wrench to move the vent."
+			]
+			id: "1000000500000000"
+			shape: "hexagon"
+			tasks: [
+				{ id: "1000000500000101", type: "checkmark" }
+			]
+			title: "Steam Safety"
+			x: 4.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["1000000200000000"]
+			description: [
+				"Blaze burners need the LV Mechanism first, and you still catch the blaze in the Nether."
+				"Superheating needs stainless steel for its blaze cakes, so expect it around HV."
+				"Raw zinc now doubles in a macerator, like other ores."
+			]
+			id: "1000000600000000"
+			shape: "hexagon"
+			tasks: [
+				{ id: "1000000600000101", type: "checkmark" }
+			]
+			title: "Heat and Zinc"
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["1000000100000000"]
+			description: [
+				"JEI: press R on an item to see how to make it, U to see what uses it."
+				"FTB Ultimine: hold ` (left of 1) while mining to break connected blocks of the same kind."
+				"Effortless Building places whole lines, walls and floors at once."
+			]
+			id: "1000000700000000"
+			shape: "hexagon"
+			tasks: [
+				{ id: "1000000700000101", type: "checkmark" }
+			]
+			title: "Look Up, Mine, Build"
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["1000000700000000"]
+			description: [
+				"Xaero's Minimap and World Map show where you are and where you have been."
+				"The FTB Chunks Claim Manager button in your inventory claims land. Shift-drag to keep chunks loaded while you are far away."
+				"If you die, your items wait in a corpse where you fell. Press U with no menu open to see where."
+			]
+			id: "1000000800000000"
+			shape: "hexagon"
+			tasks: [
+				{ id: "1000000800000101", type: "checkmark" }
+			]
+			title: "Maps, Chunks and Corpses"
+			x: 4.0d
+			y: 3.0d
+		}
+	]
+	title: "Start Here"
+}

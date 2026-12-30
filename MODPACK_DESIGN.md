@@ -223,8 +223,8 @@ kinetic-mod/           # eigen Java-mod
 - [ ] Wel of geen Greate?
 - [ ] GregTechs eigen grote multiblocks (maceration, centrifuge, mixer, press, cutter, wiremill) ook om stress laten vragen: de Kinetic Input Hatch aan hun patroon toevoegen en het pauzeren aan hun receptlogica hangen. Nu pauzeert alleen de testmachine. Uiterlijk bij fase 6.
 - [ ] Welke ertsaders komen verder weg te liggen?
-- [ ] CurseForge, Modrinth of allebei? Controleer per mod of die daar in een pack mag, vooral FTB Quests op Modrinth.
-- [ ] Alleen tech, of ook een beetje exploration?
+- [ ] Publiceren op CurseForge en Modrinth (gekozen). Controleer nog per mod of die daar in een pack mag, vooral de FTB-mods op Modrinth.
+- [x] Alleen tech, of ook een beetje exploration? Een beetje; de invulling volgt.
 
 ## 15. Eerste opdracht voor opencode
 

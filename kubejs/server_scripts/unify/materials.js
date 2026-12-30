@@ -29,6 +29,19 @@ ServerEvents.recipes(event => {
   })
 })
 
+// GregTech has no zinc ore, so its machines did not know Create's raw zinc: it never doubled, unlike other metals.
+ServerEvents.recipes(event => {
+  // Same yield as other ores: one in the forge hammer, two in a macerator. Blocks hold nine.
+  const zinc = (name, input, count) => {
+    event.recipes.gtceu.forge_hammer(`kubejs:hammer_${name}`)
+      .itemInputs(input).itemOutputs(`${count}x gtceu:zinc_dust`).duration(10 * count).EUt(16)
+    event.recipes.gtceu.macerator(`kubejs:macerate_${name}`)
+      .itemInputs(input).itemOutputs(`${2 * count}x gtceu:zinc_dust`).duration(400 * count).EUt(2)
+  }
+  zinc('raw_zinc', '#forge:raw_materials/zinc', 1)
+  zinc('raw_zinc_block', '#forge:storage_blocks/raw_zinc', 9)
+})
+
 // One item per material: where both mods have it, Create's recipes hand out GregTech's.
 // Their inputs stay as they are: they ask through shared tags, which take either one.
 const PRIMARY = {

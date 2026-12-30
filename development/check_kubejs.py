@@ -191,6 +191,25 @@ def no_dead_end_crushed_ore():
                or any(needs(r, f'create:crushed_raw_{m}') for r in recipes) for m in metals)
 
 
+def blaze_burner_waits_for_the_mechanism():
+    found = producers('create:empty_blaze_burner')
+    return len(found) == 1 and needs(found[0], 'kubejs:lv_mechanism')
+
+
+def superheating_waits_for_hv():
+    found = producers('create:blaze_cake_base')
+    return len(found) == 1 and needs(found[0], 'forge:nuggets/stainless_steel')
+
+
+def raw_zinc_doubles_like_other_ores():
+    def dust(recipe_id):
+        found = recipe(recipe_id)
+        return found and found['outputs']['item'][0]['content'].get('count', 1)
+    return all(dust(f'kubejs:{kind}/{kind_name}_{name}') == count * factor
+               for name, count in (('raw_zinc', 1), ('raw_zinc_block', 9))
+               for kind, kind_name, factor in (('forge_hammer', 'hammer', 1), ('macerator', 'macerate', 2)))
+
+
 # Create's copies of GregTech items (DECISIONS.md): nothing may still make them, or ask for them by item ID.
 CREATE_COPIES = ['create:zinc_ingot', 'create:zinc_nugget', 'create:zinc_block', 'create:brass_ingot', 'create:brass_nugget',
                  'create:brass_block', 'create:brass_sheet', 'create:copper_sheet', 'create:iron_sheet',
@@ -262,14 +281,16 @@ def quests_are_sound():
     chapters = {f.stem: f.read_text(encoding='utf-8')
                 for f in (RUN / 'config' / 'ftbquests' / 'quests' / 'chapters').glob('*.snbt')}
     text = '\n'.join(chapters.values())
-    ids = re.findall(r'\bid: "([^"]*)"', text)
+    # An id with a ':' belongs to an item stack written out in full, as for a reward with NBT.
+    ids = re.findall(r'\bid: "([^":]*)"', text)
+    items = re.findall(r'\b(?:item|icon): "([^"]*)"', text) + re.findall(r'\bid: "([^"]*:[^"]*)"', text)
     # Only a quest's own id sits three tabs deep; chapter, task and reward ids do not.
     quest_ids = set(re.findall(r'^\t\t\tid: "([^"]*)"', text, re.M))
     needed = {d for block in re.findall(r'dependencies: \[(.*?)\]', text, re.S) for d in re.findall(r'"([^"]*)"', block)}
     known = set(json.loads((EXPORT / 'registries' / 'item.json').read_text(encoding='utf-8')))
     problems = [f'duplicate or malformed id {i}' for i in set(ids) if ids.count(i) > 1 or not re.fullmatch('[0-7][0-9A-F]{15}', i)]
     problems += [f'dependency on no quest: {d}' for d in needed - quest_ids]
-    problems += [f'unknown item: {i}' for i in set(re.findall(r'\b(?:item|icon): "([^"]*)"', text)) - known]
+    problems += [f'unknown item: {i}' for i in set(items) - known]
     problems += [f'filename does not match {name}' for name, c in chapters.items() if f'filename: "{name}"' not in c]
     log = (RUN / 'logs' / 'latest.log').read_text(encoding='utf-8', errors='replace')
     loaded = re.search(r'Loaded \d+ chapter groups, (\d+) chapters, (\d+) quests', log)
@@ -292,6 +313,9 @@ CHECKS = [
     ('Create recipes still accept either mod through tags', create_recipes_still_take_both_mods_items),
     ("Create's brass advancement accepts GregTech's brass", brass_advancement_takes_any_brass),
     ('a Factory Gauge needs the LV Mechanism and MV aluminium', factory_gauge_waits_for_mv),
+    ('the blaze burner asks for the LV Mechanism', blaze_burner_waits_for_the_mechanism),
+    ('superheating waits for HV', superheating_waits_for_hv),
+    ('raw zinc doubles in a macerator, like other ores', raw_zinc_doubles_like_other_ores),
     ('the quests load completely and point at things that exist', quests_are_sound),
 ]
 

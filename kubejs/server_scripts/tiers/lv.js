@@ -1,4 +1,4 @@
-// LV: the LV Mechanism, and the four LV motor recipes that require it.
+// LV: the LV Mechanism, the four LV motor recipes that require it, and the blaze burner it unlocks.
 ServerEvents.recipes(event => {
   const mechanism = 'kubejs:lv_mechanism'
   const incomplete = 'kubejs:incomplete_lv_mechanism'
@@ -30,4 +30,10 @@ ServerEvents.recipes(event => {
   }
   motor('iron')
   motor('steel')
+
+  // No blaze burner before the LV Mechanism: it is what heats mixers and fires the steam engines.
+  event.remove({ id: 'create:crafting/kinetics/empty_blaze_burner' })
+  event.shaped('create:empty_blaze_burner', [' I ', 'IAI', ' IX'], {
+    I: '#forge:plates/iron', A: '#forge:netherrack', X: mechanism
+  }).id('kubejs:shaped/empty_blaze_burner')
 })

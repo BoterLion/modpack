@@ -4,7 +4,7 @@
 	group: ""
 	icon: "create:cogwheel"
 	id: "1001000000000000"
-	order_index: 0
+	order_index: 1
 	quest_links: [ ]
 	quests: [
 		{
@@ -12,6 +12,7 @@
 				"Small rocks on the ground mark the ore veins below them."
 				"GregTech tools are part of many recipes, so make these three before anything else."
 				"In JEI, press R on an item to see how to make it and U to see what uses it."
+				"Claim a free Ore Prospector in the Start Here chapter, then right-click it to see the veins around you."
 			]
 			id: "1001000100000000"
 			shape: "hexagon"
@@ -140,8 +141,8 @@
 		{
 			dependencies: ["1001000600000000"]
 			description: [
-				"Flint and steel now needs real steel."
-				"Bring back sulfur for rubber and quartz for your deployer."
+				"Yellow pebbles on the ground mark a sulfur vein, white ones a quartz vein. Dig below them."
+				"Sulfur is for rubber, quartz for your deployer. The Nether has richer veins if you prefer."
 			]
 			id: "1001000800000000"
 			shape: "hexagon"
@@ -149,7 +150,7 @@
 				{ id: "1001000800000101", item: "gtceu:raw_sulfur", type: "item" }
 				{ id: "1001000800000102", item: "gtceu:raw_nether_quartz", type: "item" }
 			]
-			title: "Into the Nether"
+			title: "Sulfur and Quartz"
 			x: 6.0d
 			y: 2.0d
 		}
