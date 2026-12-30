@@ -1,9 +1,9 @@
 # Opzet hoofdlijn: lege wereld tot eerste LV-motor en stoomturbine
 
 Een eerste versie staat als quests in `config/ftbquests/`. Titels zijn Engels (zoals de quests), de uitleg is voor jou.
-De enige beloning is de gratis Ore Prospector; andere beloningen en munten komen pas na jouw keuzes. Er zijn twee kleine zijpaden. De route komt uit de recepten; hij is niet gespeeld.
+De enige beloning is de starterkit in Start Here; andere beloningen en munten komen pas na jouw keuzes. Er zijn twee kleine zijpaden. De route komt uit de recepten; hij is niet gespeeld.
 
-Vooraan staat het hoofdstuk `start` (Start Here): acht vinkjes-quests met uitleg over de pack en het begin. De eerste, Welcome, geeft elke speler één volle `gtceu:prospector.lv`. Steam Age wacht er niet op.
+Vooraan staat het hoofdstuk `start` (Start Here): acht vinkjes-quests met uitleg over de pack en het begin. De eerste, Welcome, geeft elke speler een volle `gtceu:prospector.lv`, een `gtceu:iron_mining_hammer`, 32 brood en 64 torches. Steam Age wacht er niet op.
 
 
 | # | Titel | Doel (item-ID) | Wat de quest moet uitleggen |

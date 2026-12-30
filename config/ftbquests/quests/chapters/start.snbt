@@ -10,7 +10,8 @@
 		{
 			description: [
 				"This pack joins GregTech and Create. GregTech makes the materials, Create turns them into Mechanisms."
-				"Tick this quest and claim your Ore Prospector. It comes fully charged, one for every player."
+				"Tick this quest and claim your starter kit: a charged Ore Prospector, an iron mining hammer, bread and torches."
+				"The hammer mines 3x3, sneak to mine one block. Right-click with it to place a torch."
 			]
 			id: "1000000100000000"
 			rewards: [
@@ -20,6 +21,18 @@
 					team_reward: false
 					type: "item"
 				}
+				{
+					id: "1000000100000202"
+					item: {
+						Count: 1b
+						id: "gtceu:iron_mining_hammer"
+						tag: { Damage: 0, DisallowContainerItem: 0b, "GT.Behaviours": { AoEColumn: 1, AoELayer: 0, AoERow: 1, MaxAoEColumn: 1, MaxAoELayer: 0, MaxAoERow: 1, TorchPlacing: 1b }, "GT.Tool": { MaxDamage: 767 }, HideFlags: 2 }
+					}
+					team_reward: false
+					type: "item"
+				}
+				{ count: 32, id: "1000000100000203", item: "minecraft:bread", team_reward: false, type: "item" }
+				{ count: 64, id: "1000000100000204", item: "minecraft:torch", team_reward: false, type: "item" }
 			]
 			shape: "hexagon"
 			tasks: [
@@ -49,7 +62,7 @@
 			description: [
 				"Pebbles on the ground mark the ore vein below them. Right-click your Ore Prospector to see the ores around you."
 				"Yellow pebbles are sulfur, white ones nether quartz. Both veins form in the overworld here, so you do not need the Nether for them."
-				"Only new chunks have these two veins."
+				"Zinc comes in veins too, under sphalerite pebbles. All three are only in new chunks."
 			]
 			id: "1000000300000000"
 			shape: "hexagon"

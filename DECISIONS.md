@@ -93,3 +93,6 @@
 - Open voor fase 4: FTB Chunks houdt geladen chunks standaard alleen vast zolang iemand van het team online is. Voor mijnposten die ook doorlopen als niemand speelt moet de serverconfig anders.
 - Nick: een beetje verkennen hoort erbij (nog geen inhoud voor gemaakt); publiceren op CurseForge en Modrinth (per mod nog nagaan of dat mag); Greate eerst testen; de naam komt later.
 - 30 december 2026: Greate 0.0.82 (alpha, met Create Repair 1.3.0) getest op een wegwerpserver. Zonder onze receptscripts start de server; zodra een KubeJS-script een Create-recept toevoegt, crasht hij bij het laden (`KubeJSGreatePlugin.injectRuntimeRecipes`, NullPointerException). Niet toegevoegd; bij een nieuwere versie opnieuw testen.
+- 30 december 2026, Nick: zink komt ook uit een ader (Create-zinkerts met sphalerite, sphalerite-steentjes). Create's losse zinkgeneratie staat uit. Vanilla-ertsen blijven weg (GregTech-standaard).
+- 30 december 2026, Nick: de starterkit van `Start Here` is nu prospector, GregTech iron mining hammer (3x3, zet torches), 32 brood en 64 torches, omdat naar de eerste ader graven met een stenen pickaxe te lang duurt. De hammer staat met zijn GregTech-gegevens in de quest; kaal weggegeven mist hij de 3x3.
+- Fullbright is de optie `True Brightness` van Chloride (standaard uit, in Video Settings); geen extra mod.
