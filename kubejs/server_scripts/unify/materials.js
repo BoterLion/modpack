@@ -24,3 +24,28 @@ ServerEvents.recipes(event => {
       .id(`kubejs:crushing/raw_${metal}`)
   })
 })
+
+// One item per material: where both mods have it, Create's recipes hand out GregTech's.
+// Their inputs stay as they are: they ask through shared tags, which take either one.
+const PRIMARY = {
+  'create:zinc_ingot': 'gtceu:zinc_ingot', 'create:zinc_nugget': 'gtceu:zinc_nugget', 'create:zinc_block': 'gtceu:zinc_block',
+  'create:brass_ingot': 'gtceu:brass_ingot', 'create:brass_nugget': 'gtceu:brass_nugget', 'create:brass_block': 'gtceu:brass_block',
+  'create:brass_sheet': 'gtceu:brass_plate', 'create:copper_sheet': 'gtceu:copper_plate', 'create:iron_sheet': 'gtceu:iron_plate',
+  'create:golden_sheet': 'gtceu:gold_plate', 'create:copper_nugget': 'gtceu:copper_nugget',
+  'create:wheat_flour': 'gtceu:wheat_dust', 'create:powdered_obsidian': 'gtceu:obsidian_dust',
+  'create:cinder_flour': 'gtceu:netherrack_dust'
+}
+
+ServerEvents.recipes(event => {
+  // Create's recipes only: GTCEu's replaceOutput resets stack counts.
+  Object.keys(PRIMARY).forEach(copy => event.replaceOutput({ mod: 'create' }, copy, PRIMARY[copy]))
+
+  // The one copy that recipes ask for by item ID.
+  event.replaceInput({ mod: 'create' }, 'create:cinder_flour', '#forge:dusts/netherrack')
+})
+
+ServerEvents.tags('item', event => {
+  // Create's dough recipes ask for forge:flour/wheat, which GregTech's flour is not in.
+  event.add('forge:flour/wheat', 'gtceu:wheat_dust')
+  event.add('forge:dusts/netherrack', 'create:cinder_flour')
+})

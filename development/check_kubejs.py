@@ -166,6 +166,66 @@ def no_dead_end_crushed_ore():
                or any(needs(r, f'create:crushed_raw_{m}') for r in recipes) for m in metals)
 
 
+# Create's copies of GregTech items (DECISIONS.md): nothing may still make them, or ask for them by item ID.
+CREATE_COPIES = ['create:zinc_ingot', 'create:zinc_nugget', 'create:zinc_block', 'create:brass_ingot', 'create:brass_nugget',
+                 'create:brass_block', 'create:brass_sheet', 'create:copper_sheet', 'create:iron_sheet',
+                 'create:golden_sheet', 'create:copper_nugget', 'create:wheat_flour', 'create:powdered_obsidian',
+                 'create:cinder_flour']
+
+
+def create_copies_are_gone_from_recipes():
+    recipes = {f: json.loads(f.read_text(encoding='utf-8')) for f in (EXPORT / 'recipes').rglob('*.json')}
+    wrong = []
+    for item in CREATE_COPIES:
+        for file, r in recipes.items():
+            if mentions([r.get(key) for key in OUTPUT_KEYS], item):
+                wrong.append(f'{item} made by {file.stem}')
+            if needs(r, item) or mentions(r.get('sequence'), item):
+                wrong.append(f'{item} needed by {file.stem}')
+    for line in wrong[:8]:
+        print(f'  {line}')
+    return not wrong
+
+
+PRIMARY_ITEMS = {copy.replace('create:', 'gtceu:').replace('_sheet', '_plate').replace('golden_', 'gold_')
+                 for copy in CREATE_COPIES} | {'gtceu:wheat_dust', 'gtceu:obsidian_dust', 'gtceu:netherrack_dust'}
+
+
+def create_recipes_still_take_both_mods_items():
+    # Create asks for these through tags. A recipe that takes exactly GregTech's one had its tag narrowed.
+    narrowed = [file.stem for file in (EXPORT / 'recipes' / 'create').rglob('*.json')
+                for r in [json.loads(file.read_text(encoding='utf-8'))]
+                if PRIMARY_ITEMS & set(item_inputs(r))]
+    for name in narrowed[:8]:
+        print(f'  only takes a GregTech item: {name}')
+    return not narrowed
+
+
+def item_inputs(node):
+    """Item IDs a recipe asks for exactly (tags do not count)."""
+    if isinstance(node, dict):
+        found = [node['item']] if isinstance(node.get('item'), str) else []
+        for key, value in node.items():
+            if key not in OUTPUT_KEYS and key != 'transitionalItem':
+                found += item_inputs(value)
+        return found
+    if isinstance(node, list):
+        return [name for value in node for name in item_inputs(value)]
+    return []
+
+
+def flour_from_gregtech_works_in_create_dough():
+    tag = EXPORT / 'tags' / 'minecraft' / 'item' / 'forge' / 'flour' / 'wheat.json'
+    return tag.is_file() and 'gtceu:wheat_dust' in tag.read_text(encoding='utf-8')
+
+
+def brass_advancement_takes_any_brass():
+    # The server logs an ERROR when this override does not parse, which fails the run on its own.
+    file = RUN / 'kubejs' / 'data' / 'create' / 'advancements' / 'brass.json'
+    return file.is_file() and json.loads(file.read_text(encoding='utf-8'))['criteria']['0']['conditions']['items'] == [
+        {'tag': 'forge:ingots/brass'}]
+
+
 # (description, check) pairs; each feature adds its own. A check returns True when the pack is right.
 CHECKS = [
     ('every LV motor recipe needs the LV Mechanism', lv_motors_need_the_mechanism),
@@ -173,6 +233,10 @@ CHECKS = [
     ('the LV motor by hand costs what it did in GregTech, plus the Mechanism', shaped_motors_cost_gregtech_plus_the_mechanism),
     ('the crushing wheels take every GregTech ore and never beat the forge hammer', crushing_wheels_take_every_gregtech_ore),
     ('no recipe makes a crushed ore that nothing can use', no_dead_end_crushed_ore),
+    ("no recipe makes or needs Create's copy of a GregTech item", create_copies_are_gone_from_recipes),
+    ("GregTech's flour is flour to Create", flour_from_gregtech_works_in_create_dough),
+    ('Create recipes still accept either mod through tags', create_recipes_still_take_both_mods_items),
+    ("Create's brass advancement accepts GregTech's brass", brass_advancement_takes_any_brass),
 ]
 
 
