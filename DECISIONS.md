@@ -66,3 +66,7 @@
 - Quests en namen van nieuwe items in het Engels.
 - KubeJS staat in `kubejs/` in de repo. `development/sync.py` zet het in de testserver en de Prism-instantie en verwijdert daar alleen wat het zelf heeft neergezet.
 - `development/check_kubejs.py` start een wegwerpserver met die scripts, exporteert alle recepten en controleert ze. De gewone testserver en zijn wereld blijven ongemoeid.
+- LV Mechanism: `kubejs:lv_mechanism`, sequenced assembly op een steel plate (deploy shaft, deploy cogwheel, press), eigen textuur.
+- LV-motor: in de assembler komt het Mechanism er als extra ingrediënt bij. Op de crafting table is het 3x3-raster vol, daar neemt het de plek van één staaf in.
+- Gevolg van het ontwerp, nog te beslissen: de deployer vraagt een electron tube en daarmee kwarts. Vóór de eerste LV-motor komt kwarts alleen uit de Nether. Brass kan wel zonder blaze burner (koper- en zinkstof met de hand mengen).
+- De gebruiker wil dat de speelloop lijkt op Nomifactory / Star Technology. Onderzoek: `docs/speelloop-onderzoek.md`. De keuzes daaruit zijn nog niet gemaakt.

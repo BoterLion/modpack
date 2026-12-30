@@ -83,8 +83,44 @@ def recipe(recipe_id):
     return json.loads(file.read_text(encoding='utf-8')) if file.is_file() else None
 
 
+INPUT_KEYS = ('ingredient', 'ingredients', 'inputs', 'tickInputs', 'key', 'base', 'addition', 'input')
+OUTPUT_KEYS = ('result', 'results', 'output', 'outputs', 'tickOutputs')
+
+
+def mentions(node, item):
+    if isinstance(node, dict):
+        return any(mentions(value, item) for value in node.values())
+    if isinstance(node, list):
+        return any(mentions(value, item) for value in node)
+    return node == item
+
+
+def producers(item):
+    """Every exported recipe that yields this item."""
+    recipes = (json.loads(file.read_text(encoding='utf-8')) for file in (EXPORT / 'recipes').rglob('*.json'))
+    return [r for r in recipes if mentions([r.get(key) for key in OUTPUT_KEYS], item)]
+
+
+def needs(recipe_json, item):
+    return mentions([recipe_json.get(key) for key in INPUT_KEYS], item)
+
+
+def lv_motors_need_the_mechanism():
+    motors = producers('gtceu:lv_electric_motor')
+    # Iron and steel, each by hand and in the assembler. A fifth recipe must be looked at before it is accepted.
+    return len(motors) == 4 and all(needs(motor, 'kubejs:lv_mechanism') for motor in motors)
+
+
+def one_way_to_the_mechanism():
+    found = producers('kubejs:lv_mechanism')
+    return len(found) == 1 and found[0]['type'] == 'create:sequenced_assembly'
+
+
 # (description, check) pairs; each feature adds its own. A check returns True when the pack is right.
-CHECKS = []
+CHECKS = [
+    ('every LV motor recipe needs the LV Mechanism', lv_motors_need_the_mechanism),
+    ('the LV Mechanism only comes from its Create sequenced assembly', one_way_to_the_mechanism),
+]
 
 
 def main():
