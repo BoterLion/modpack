@@ -29,6 +29,7 @@ def run(lines):
     with tempfile.TemporaryDirectory() as tmp:
         script = Path(tmp) / 'check_server.py'
         shutil.copy(Path(__file__).with_name('check_server.py'), script)
+        shutil.copy(Path(__file__).with_name('server_log.py'), Path(tmp) / 'server_log.py')
         (Path(tmp) / 'server').mkdir()
         (Path(tmp) / 'server' / 'server.properties').write_text('server-ip=127.0.0.1\n')
         cwd = os.getcwd()

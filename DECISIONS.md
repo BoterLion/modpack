@@ -57,3 +57,12 @@
 - Nick vond de coupler als los casingblok slordig en wilde hem in de hatch verwerkt. Gekozen: twee blokken houden, de coupler als aansluiting op de hatch. Eén gecombineerd blok moet GregTechs block entity nabouwen en is kwetsbaarder bij updates en herladen.
 - De behuizing wordt alleen op de client overgenomen (`KineticCouplerModel`); blockstate, opslag en werking zijn niet veranderd.
 - Bij stilstand staat er nu "No rotation" in plaats van "te langzaam".
+
+
+# Besluiten — fase 2
+
+- 30 december 2026: fase 1 is afgerond; Nick speelde het prototype en liet het naar `main` mergen.
+- Receptenboek: JEI 15.56.0.205 (niet EMI). De nieuwere 15.75 vraagt een extra mod (`mezz_config`).
+- Quests en namen van nieuwe items in het Engels.
+- KubeJS staat in `kubejs/` in de repo. `development/sync.py` zet het in de testserver en de Prism-instantie en verwijdert daar alleen wat het zelf heeft neergezet.
+- `development/check_kubejs.py` start een wegwerpserver met die scripts, exporteert alle recepten en controleert ze. De gewone testserver en zijn wereld blijven ongemoeid.
