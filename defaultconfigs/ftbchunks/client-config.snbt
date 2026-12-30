@@ -1,0 +1,6 @@
+# The pack uses Xaero's maps; FTB Chunks is here for claiming and keeping chunks loaded (DECISIONS.md).
+{
+	minimap: {
+		enabled: false
+	}
+}

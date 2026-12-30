@@ -5,7 +5,7 @@
 - Lees eerst `MODPACK_DESIGN.md` en `DECISIONS.md`.
 - Werk altijd op een feature branch, nooit direct op `main`.
 - Maak bij grotere wijzigingen eerst een kort plan (structuur, risico's, te wijzigen bestanden) voordat je code aanpast.
-- Voer na elke codewijziging de relevante checks, linters of tests uit. Er is nog geen testsuite. Minimaal: `git diff --check`, gewijzigde JSON-bestanden parsen en bij KubeJS-wijzigingen de testserver starten en de logs op scriptfouten controleren, bij wijzigingen in `kinetic-mod/` `gradlew build` met Java 17. Meld wat niet is gedraaid.
+- Voer na elke codewijziging de relevante checks, linters of tests uit. Tests: `development/test_*.py`, `development/check_kubejs.py` (recepten, quests en serverstart) en de gametests in `kinetic-mod/` (`gradlew runGameTestServer`; `gradlew build` draait ze niet). Minimaal: `git diff --check`, gewijzigde JSON-bestanden parsen en bij KubeJS-wijzigingen de testserver starten en de logs op scriptfouten controleren, bij wijzigingen in `kinetic-mod/` `gradlew build` met Java 17. Meld wat niet is gedraaid.
 - Gebruik alleen de officiële CLI's met hun eigen login. Geen OAuth-proxies of API-gateways.
 
 ## Rollen

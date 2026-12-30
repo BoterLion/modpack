@@ -12,7 +12,7 @@ import shutil
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-MANAGED = ['kubejs', 'config/ftbquests']
+MANAGED = ['kubejs', 'config/ftbquests', 'defaultconfigs/ftbchunks']
 MANIFEST = '.modpack-sync.json'
 
 

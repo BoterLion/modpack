@@ -48,7 +48,7 @@ Wijzig deze alleen na overleg.
 | ProbeJS | Passend bij KubeJS 6 | Alleen voor development |
 
 ### Ondersteunend
-JEI of EMI (kies één), Jade, een minimap, Embeddium, ModernFix en FerriteCore.
+JEI, Jade, Xaero's Minimap en World Map, Embeddium, ModernFix en FerriteCore, plus de gemaksmods uit `DECISIONS.md`. De vaste versies staan in `mods.lock.json`.
 
 ### Alleen na een test
 - **Greate:** shafts met een maximale capaciteit per tier. Past bij het idee, maar de werking met Create 6 en GregTech 7.5.x is niet bevestigd. Beslis hierover vóór de publieke release: een limiet achteraf kan bestaande fabrieken stilleggen.

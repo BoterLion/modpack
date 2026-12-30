@@ -49,3 +49,9 @@ gui, screen = 'net/minecraft/client/gui/GuiGraphics', 'net/minecraft/client/gui/
 assert run(boot + [error(screen), rhino(screen)]) == 1
 assert run(boot + [error(gui), 'not from Rhino']) == 1
 assert run(boot + [error(gui), rhino(screen)]) == 1
+# Some mods send stderr through the logger, which puts a log prefix before Rhino's own line.
+def logged(line, source='dev.latvian.mods.rhino.JavaMembers:getDeclaredMethodsSafe:836'):
+    return f'[00:00:00] [Server thread/INFO] [STDERR/]: [{source}]: {line}'
+assert run(boot + [error(gui), logged(rhino(gui))]) == 0
+assert run(boot + [error(gui), logged(rhino(screen))]) == 1
+assert run(boot + [error(gui), logged(rhino(gui), source='some.other.Mod:run:1')]) == 1

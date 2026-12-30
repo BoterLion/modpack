@@ -1,8 +1,10 @@
 """Start a throwaway server with the repository's scripts and quests, export every recipe and check the result.
 
-Uses the mods, libraries and config of development/server; the world is thrown away each run.
+Uses the server mods of mods.lock.json (from development/client/mods, see fetch.py) and the built gtkinetic jar, with
+the libraries and config of development/server; the world is thrown away each run.
 Usage: python -I -B development/check_kubejs.py
 """
+import hashlib
 import json
 import os
 import pathlib
@@ -32,12 +34,21 @@ def prepare():
     if RUN.exists():
         shutil.rmtree(RUN)
     (RUN / 'mods').mkdir(parents=True)
-    for jar in (SERVER / 'mods').glob('*.jar'):
-        shutil.copy(jar, RUN / 'mods')
+    # Test the locked versions, not whatever happens to sit in the test server.
+    for entry in json.loads((DEV.parent / 'mods.lock.json').read_text(encoding='utf-8')):
+        if entry['server']:
+            jar = DEV / 'client' / 'mods' / entry['file']
+            if not jar.is_file() or hashlib.sha256(jar.read_bytes()).hexdigest() != entry['sha256']:
+                sys.exit(f'{jar} is missing or differs from mods.lock.json; run development/fetch.py')
+            shutil.copy(jar, RUN / 'mods')
+    own = list((DEV.parent / 'kinetic-mod' / 'build' / 'libs').glob('*.jar'))
+    if len(own) != 1:
+        sys.exit('expected one gtkinetic jar; run kinetic-mod/gradlew build')
+    shutil.copy(own[0], RUN / 'mods')
     for folder in ('config', 'defaultconfigs'):
         if (SERVER / folder).is_dir():
-            # Quests come from the repository only; the test server's synced copy would collide with them.
-            shutil.copytree(SERVER / folder, RUN / folder, ignore=shutil.ignore_patterns('ftbquests'))
+            # What sync manages comes from the repository only; the test server's synced copy would collide with it.
+            shutil.copytree(SERVER / folder, RUN / folder, ignore=shutil.ignore_patterns('ftbquests', 'ftbchunks'))
     shutil.copy(SERVER / 'eula.txt', RUN)
     (RUN / 'server.properties').write_text(
         'server-ip=127.0.0.1\nserver-port=0\nonline-mode=true\nlevel-type=minecraft\\:flat\ngenerate-structures=false\n'

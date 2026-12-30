@@ -1,4 +1,4 @@
-import hashlib, io, json, runpy, tempfile, zipfile
+import hashlib, io, json, os, runpy, sys, tempfile, zipfile
 from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
@@ -15,7 +15,7 @@ with tempfile.TemporaryDirectory() as tmp:
     source = Path(__file__).with_name('fetch.py').read_text()
     before, after = source.split('\nitems=')
     script.write_text(before + "\nitems=[(1001,'new.jar'),(1002,'known.jar')]\n" +
-                      after.split('\n', 1)[1])
+                      after.split('\n]\n', 1)[1])
     lock = Path(tmp) / 'mods.lock.json'
     mods = script.parent / 'client' / 'mods'
     known = mods / 'known.jar'
@@ -51,3 +51,20 @@ with tempfile.TemporaryDirectory() as tmp:
     assert known.read_bytes() == (mods / 'new.jar').read_bytes() == good
     assert {e['file']: e['sha256'] for e in json.loads(lock.read_text())} == {
         'known.jar': digest, 'new.jar': digest}
+
+    # --install fills the server and the game, and refuses a JAR that differs from the locked one.
+    appdata = Path(tmp) / 'appdata'
+    game = appdata / 'PrismLauncher/instances/Create-GT-Dev/minecraft/mods'
+    server = script.parent / 'server' / 'mods'
+    game.mkdir(parents=True)
+    server.mkdir(parents=True)
+    with patch.object(sys, 'argv', ['fetch.py', '--install']), patch.dict(os.environ, {'APPDATA': str(appdata)}):
+        run()
+        assert (server / 'known.jar').read_bytes() == (game / 'new.jar').read_bytes() == good
+        (server / 'known.jar').write_bytes(b'other')
+        try:
+            run()
+        except SystemExit as stop:
+            assert 'known.jar' in str(stop)
+        else:
+            raise AssertionError('kept a JAR that differs from the lock')
