@@ -39,8 +39,36 @@ with tempfile.TemporaryDirectory() as tmp:
     sync(game, repo)
     assert (game / 'kubejs' / 'server_scripts' / 'own.js').read_text() == 'mine'
 
+    # A file changed in the game (quest editor) is neither overwritten nor removed.
+    quests = repo / 'config' / 'ftbquests' / 'quests'
+    quests.mkdir(parents=True)
+    (quests / 'data.snbt').write_text('one')
+    sync(game, repo)
+    edited = game / 'config' / 'ftbquests' / 'quests' / 'data.snbt'
+    edited.write_text('edited in game')
+    (quests / 'data.snbt').write_text('two')
+    try:
+        sync(game, repo)
+        raise AssertionError('overwrote an edit made in the game')
+    except SystemExit:
+        pass
+    assert edited.read_text() == 'edited in game'
+    (quests / 'data.snbt').unlink()
+    try:
+        sync(game, repo)
+        raise AssertionError('dropped an edited file without saying so')
+    except SystemExit:
+        pass
+    assert edited.read_text() == 'edited in game'
+    edited.unlink()
+    sync(game, repo)
+
+    # A manifest from before hashes were recorded still works.
+    (game / '.modpack-sync.json').write_text('["kubejs/server_scripts/a.js"]')
+    assert sync(game, repo)[0] == 1
+
     # A tampered manifest must not reach outside the game folder.
-    (game / '.modpack-sync.json').write_text('["../outside.txt"]')
+    (game / '.modpack-sync.json').write_text('{"../outside.txt": null}')
     sync(game, repo)
     assert outside.read_text() == 'keep'
 
