@@ -28,7 +28,7 @@ Wijzig deze alleen na overleg.
 
 1. **Elke tier heeft een eigen Mechanism** dat alleen met Create te maken is.
 2. **Alles wat draait, vraagt stress. Alles wat verhit of chemie doet, vraagt EU.** Dit geldt voor grote multiblocks. Gewone single-block machines blijven op EU werken, zodat een speler nooit vastloopt.
-3. **AE2 onthoudt en bestelt, Create maakt en vervoert.**
+3. **AE2 onthoudt en bestelt, Create maakt en vervoert.** Uitzondering: vanaf MV mag Create met de Factory Gauge zelf lokale voorraad bijhouden. Versturen tussen fabrieken met packages blijft EV.
 4. **Alles moet volledig te automatiseren zijn.** Geen verplicht handwerk na de eerste paar stuks.
 5. **Elke tier geeft een nieuwe puzzel,** niet hetzelfde recept met ander metaal.
 6. **Stress kan niet terug naar EU.** Zo is een oneindige energielus onmogelijk.

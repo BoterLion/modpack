@@ -228,6 +228,12 @@ def brass_advancement_takes_any_brass():
         {'tag': 'forge:ingots/brass'}]
 
 
+def factory_gauge_waits_for_mv():
+    # The other recipe only clears a gauge you already have.
+    made = [r for r in producers('create:factory_gauge') if not needs(r, 'create:factory_gauge')]
+    return len(made) == 1 and needs(made[0], 'kubejs:lv_mechanism') and needs(made[0], 'forge:plates/aluminium')
+
+
 def quests_are_sound():
     """FTB Quests drops unknown items, dependencies and IDs without a word, so look for them here."""
     chapters = {f.stem: f.read_text(encoding='utf-8')
@@ -263,6 +269,7 @@ CHECKS = [
     ("GregTech's flour is flour to Create", flour_from_gregtech_works_in_create_dough),
     ('Create recipes still accept either mod through tags', create_recipes_still_take_both_mods_items),
     ("Create's brass advancement accepts GregTech's brass", brass_advancement_takes_any_brass),
+    ('a Factory Gauge needs the LV Mechanism and MV aluminium', factory_gauge_waits_for_mv),
     ('the quests load completely and point at things that exist', quests_are_sound),
 ]
 
