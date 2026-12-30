@@ -22,6 +22,10 @@ ServerEvents.recipes(event => {
     event.recipes.create.crushing(Item.of(crushed, out.get('count').getAsInt()), `#${tag}`)
       .processingTime(400)
       .id(`kubejs:crushing/raw_${metal}`)
+    // Blocks of raw ore too, or the wheels eat all nine.
+    event.recipes.create.crushing(Item.of(crushed, out.get('count').getAsInt() * 9), `#forge:storage_blocks/raw_${metal}`)
+      .processingTime(400)
+      .id(`kubejs:crushing/raw_${metal}_block`)
   })
 })
 

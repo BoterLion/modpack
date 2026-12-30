@@ -18,7 +18,7 @@ Beloningen en munten komen pas na jouw keuzes; er zijn twee kleine zijpaden. De 
 | 11 | Glass and Molds | `minecraft:glass`, `gtceu:lp_steam_extractor` | Glas komt niet meer uit de oven: kwartszand, flint en een alloy smelter met blokmal. |
 | 12 | Into the Nether | `gtceu:raw_sulfur`, `gtceu:raw_nether_quartz` | Flint and steel vraagt staal. Zwavel is voor rubber, kwarts voor de deployer (zie keuze 5). |
 | 13 | Rubber | `gtceu:sticky_resin`, `gtceu:rubber_plate`, `gtceu:tin_single_cable` | Dit is de grote vroege klus. Zet meerdere rubberbomen en een vaste lijn op. |
-| 14 | Brass by Hand | `gtceu:brass_plate`, `create:brass_hand` | Koper- en zinkstof mengen, smelten, pletten. Geen blaze burner nodig. |
+| 14 | Brass by Hand | `gtceu:brass_plate`, `create:brass_hand` | 3 koperstof op 1 zinkstof mengen, smelten, pletten. Geen blaze burner nodig. |
 | 15 | The Deployer | `create:electron_tube`, `create:deployer` | Rose quartz polijsten met schuurpapier; papier komt uit de press. |
 | 16 | Wood Plates | `gtceu:lp_steam_macerator`, `gtceu:wood_plate` | De printplaat vraagt houten platen; de macerator kost 2 diamanten. |
 | 17 | Your First Circuit | `gtceu:vacuum_tube`, `gtceu:resistor`, `gtceu:basic_electronic_circuit` | De turbine en de assembler vragen circuits. |

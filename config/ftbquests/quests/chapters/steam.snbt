@@ -173,7 +173,7 @@
 		{
 			dependencies: ["1001000400000000"]
 			description: [
-				"Mix copper dust with zinc dust, smelt it and hammer it flat. No blaze burner needed."
+				"Mix three parts copper dust with one part zinc dust, smelt it and hammer it flat. No blaze burner needed."
 			]
 			id: "1001000A00000000"
 			shape: "hexagon"

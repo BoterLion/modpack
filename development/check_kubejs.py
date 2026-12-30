@@ -143,14 +143,14 @@ def crushing_wheels_take_every_gregtech_ore():
     for r in recipes_of('create:crushing'):
         for ingredient in r['ingredients']:
             wheels[ingredient.get('tag') or ingredient.get('item')] = r['results'][0]
-    hammered = 0
+    hammered = {}
     for r in recipes_of('gtceu:forge_hammer'):
         source = r['inputs']['item'][0]['content']['ingredient'].get('tag', '')
         if not source.startswith('forge:raw_materials/'):
             continue
-        hammered += 1
         material = source.rsplit('/', 1)[1]
         out = r['outputs']['item'][0]['content']
+        hammered[material] = out
         result = wheels.get(source) or wheels.get(f'create:raw_{material}') or wheels.get(f'minecraft:raw_{material}')
         if not result:
             return False
@@ -158,7 +158,19 @@ def crushing_wheels_take_every_gregtech_ore():
         if material not in ('iron', 'copper', 'gold', 'zinc') and (
                 result['item'] != out['ingredient']['item'] or result.get('count', 1) > out['count']):
             return False
-    return hammered > 50
+    # A block of raw ore is nine ore: without a recipe of its own the wheels eat all nine.
+    for tag_file in (EXPORT / 'tags' / 'minecraft' / 'item' / 'forge' / 'storage_blocks').glob('raw_*.json'):
+        material = tag_file.stem[len('raw_'):]
+        block = wheels.get(f'forge:storage_blocks/raw_{material}') or wheels.get(f'minecraft:raw_{material}_block')
+        if material in hammered:
+            if not block:
+                print(f'  no crushing recipe for blocks of raw {material}')
+                return False
+            out = hammered[material]
+            if material not in ('iron', 'copper', 'gold', 'zinc') and (
+                    block['item'] != out['ingredient']['item'] or block.get('count', 1) > 9 * out['count']):
+                return False
+    return len(hammered) > 50
 
 
 def no_dead_end_crushed_ore():
@@ -240,9 +252,8 @@ def quests_are_sound():
                 for f in (RUN / 'config' / 'ftbquests' / 'quests' / 'chapters').glob('*.snbt')}
     text = '\n'.join(chapters.values())
     ids = re.findall(r'\bid: "([^"]*)"', text)
-    task_ids = {i for block in re.findall(r'tasks: \[(.*?)\]', text, re.S) for i in re.findall(r'\bid: "([^"]*)"', block)}
-    chapter_ids = {i for c in chapters.values() for i in re.findall(r'^\tid: "([^"]*)"', c, re.M)}
-    quest_ids = set(ids) - task_ids - chapter_ids
+    # Only a quest's own id sits three tabs deep; chapter, task and reward ids do not.
+    quest_ids = set(re.findall(r'^\t\t\tid: "([^"]*)"', text, re.M))
     needed = {d for block in re.findall(r'dependencies: \[(.*?)\]', text, re.S) for d in re.findall(r'"([^"]*)"', block)}
     known = set(json.loads((EXPORT / 'registries' / 'item.json').read_text(encoding='utf-8')))
     problems = [f'duplicate or malformed id {i}' for i in set(ids) if ids.count(i) > 1 or not re.fullmatch('[0-7][0-9A-F]{15}', i)]
