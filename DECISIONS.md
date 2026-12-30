@@ -78,3 +78,4 @@
 - Create's advancement voor brass is overschreven (`kubejs/data/create/advancements/brass.json`) zodat elke brass ingot telt.
 - Quests: eerste versie van de hoofdlijn (hoofdstukken `steam` en `lv`, 14 quests) in `config/ftbquests/`, zonder beloningen. Teksten en volgorde zijn een voorstel; munten, winkel en zijpaden wachten op de keuzes over de speelloop. Opzet: `docs/questlijn-opzet.md`.
 - `sync.py` zet ook de quests in de game. Is een bestand daar gewijzigd (quest-editor), dan stopt hij in plaats van het te overschrijven of te verwijderen.
+- Tweede clientproef (met materialen, advancement en quests): de game komt binnen zonder nieuwe fouten. Met `online-mode=true` mislukte het inloggen bij Mojang twee keer; gedaan met een offline wegwerpserver op 127.0.0.1.
