@@ -38,3 +38,15 @@ codex exec --ignore-user-config -c windows.sandbox=elevated -s read-only -m gpt-
 - `--ignore-user-config` houdt MCP-servers en plugins uit de review; de sandbox alleen beperkt die niet.
 - Los kritieke en hoge bevindingen (P0 en P1) op en review opnieuw, vóór je de taak als afgerond meldt.
 - Kan de review niet draaien (login, quota, fout), zeg dat dan. Meld nooit een review die niet is uitgevoerd.
+
+### Ponytail-review
+
+Naast de gewone review, vóór de commit, bij nieuwe recepten, machines, quests, scripts of code in `kinetic-mod/`. Niet bij teksten, iconen en andere kleine wijzigingen.
+
+- Wie het niet schreef, reviewt: werk van Codex of een andere agent doet de main coder met de skill `ponytail:ponytail-review`; werk van de main coder doet Codex:
+
+```powershell
+codex exec --ignore-user-config -c windows.sandbox=elevated -s read-only -m gpt-6.1-terra -c model_reasoning_effort=high "Follow ~/.codex/plugins/cache/ponytail/ponytail/*/skills/ponytail-review/SKILL.md (newest version) for the uncommitted changes in this repository. Report only."
+```
+
+- Voor de bevindingen geldt hetzelfde: los "Must fix" op vóór je de taak als afgerond meldt.
