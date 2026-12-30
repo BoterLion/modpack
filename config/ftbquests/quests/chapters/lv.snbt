@@ -25,7 +25,7 @@
 		{
 			dependencies: ["1002000100000000", "1001000900000000"]
 			description: [
-				"Every machine part of this tier holds a motor, and every motor holds a Mechanism."
+				"Pumps, conveyors, pistons and robot arms hold a motor, and every motor holds a Mechanism."
 				"Use iron rods for the first ones. Build your Mechanism line so it keeps running."
 			]
 			id: "1002000200000000"
@@ -38,10 +38,10 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["1002000200000000"]
+			dependencies: ["1002000200000000", "1001001000000000", "1001001100000000"]
 			description: [
-				"Steam becomes EU. The turbine needs two motors."
-				"The assembler that follows needs ten, so make the line comfortable now."
+				"Steam becomes EU. The turbine needs two motors, a circuit, a machine hull, two tin rotors, two normal-size bronze pipes and a tin cable."
+				"The assembler that follows needs ten motors, so make the line comfortable now."
 			]
 			id: "1002000300000000"
 			shape: "hexagon"

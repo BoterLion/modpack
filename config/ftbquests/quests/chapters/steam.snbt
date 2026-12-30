@@ -11,6 +11,7 @@
 			description: [
 				"Small rocks on the ground mark the ore veins below them."
 				"GregTech tools are part of many recipes, so make these three before anything else."
+				"In JEI, press R on an item to see how to make it and U to see what uses it."
 			]
 			id: "1001000100000000"
 			shape: "hexagon"
@@ -59,7 +60,24 @@
 		{
 			dependencies: ["1001000100000000"]
 			description: [
+				"Boilers and pipes need a wrench, and so does the LV casing later."
+				"Wires need a wire cutter, and the cutter takes a screwdriver to make."
+			]
+			id: "1001000C00000000"
+			shape: "hexagon"
+			tasks: [
+				{ id: "1001000C00000101", item: "gtceu:iron_wrench", type: "item" }
+				{ id: "1001000C00000102", item: "gtceu:iron_wire_cutter", type: "item" }
+			]
+			title: "Wrench and Cutter"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["1001000C00000000"]
+			description: [
 				"Steam machines are your first automation."
+				"Grind copper and tin in a mortar: three parts copper dust and one part tin dust make bronze."
 				"Careful: never add water to a hot boiler that ran dry. It explodes."
 			]
 			id: "1001000400000000"
@@ -92,6 +110,7 @@
 			dependencies: ["1001000400000000"]
 			description: [
 				"The primitive blast furnace burns coal directly and it is slow. Keep it running: you will need a lot of steel."
+				"Wrought iron turns into steel more than twice as fast as iron. Smelt iron nuggets into wrought iron nuggets, then press nine into an ingot in the steam compressor."
 			]
 			id: "1001000600000000"
 			shape: "hexagon"
@@ -104,7 +123,7 @@
 			y: 4.0d
 		}
 		{
-			dependencies: ["1001000600000000"]
+			dependencies: ["1001000600000000", "1001000E00000000"]
 			description: [
 				"A furnace no longer makes glass. Grind quartz sand and flint, then use an alloy smelter with a block mold."
 			]
@@ -138,6 +157,7 @@
 			dependencies: ["1001000700000000", "1001000800000000"]
 			description: [
 				"Cables need rubber, and you need many cables. Plant several rubber trees and set up a fixed line."
+				"Extract resin into raw rubber, alloy it with sulfur, then shape plates with a plate mold."
 			]
 			id: "1001000900000000"
 			shape: "hexagon"
@@ -166,9 +186,9 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["1001000A00000000", "1001000800000000"]
+			dependencies: ["1001000A00000000", "1001000800000000", "1001000500000000"]
 			description: [
-				"Polish rose quartz with sand paper to make an electron tube."
+				"Polish rose quartz with sand paper to make an electron tube. Press sugar cane to get the paper."
 				"A deployer uses an item the way you would: your first worker."
 			]
 			id: "1001000B00000000"
@@ -180,6 +200,104 @@
 			title: "The Deployer"
 			x: 8.0d
 			y: 1.0d
+		}
+		{
+			dependencies: ["1001000400000000"]
+			description: [
+				"The forge hammer crushes raw ore, and makes two plates from three ingots where your hand hammer needs four."
+				"The alloy smelter joins two things into one, and shapes things with molds."
+			]
+			id: "1001000E00000000"
+			shape: "hexagon"
+			tasks: [
+				{ id: "1001000E00000101", item: "gtceu:lp_steam_forge_hammer", type: "item" }
+				{ id: "1001000E00000102", item: "gtceu:lp_steam_alloy_smelter", type: "item" }
+			]
+			title: "Steam Workshop"
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["1001000300000000"]
+			description: [
+				"Optional: need more Stress? A windmill needs at least eight sails on its bearing."
+				"Right-click the bearing with an empty hand to start it."
+			]
+			id: "1001000D00000000"
+			optional: true
+			shape: "circle"
+			tasks: [
+				{ id: "1001000D00000101", item: "create:windmill_bearing", type: "item" }
+				{ id: "1001000D00000102", item: "create:white_sail", type: "item" }
+			]
+			title: "Catch the Wind"
+			x: 4.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["1001000600000000"]
+			description: [
+				"Optional: coke makes steel faster than coal. The oven is a multiblock, so look up its shape in JEI."
+				"Its bricks start as clay and sand in a wooden brick form."
+			]
+			id: "1001000F00000000"
+			optional: true
+			shape: "circle"
+			tasks: [
+				{ id: "1001000F00000101", item: "gtceu:coke_oven", type: "item" }
+				{ id: "1001000F00000102", item: "gtceu:coke_gem", type: "item" }
+			]
+			title: "Coke Oven"
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["1001000900000000"]
+			description: [
+				"The circuit board needs wood plates. Grind logs in a steam macerator, then compress the dust."
+				"The macerator takes two diamonds."
+			]
+			id: "1001001200000000"
+			shape: "hexagon"
+			tasks: [
+				{ id: "1001001200000101", item: "gtceu:lp_steam_macerator", type: "item" }
+				{ id: "1001001200000102", item: "gtceu:wood_plate", type: "item" }
+			]
+			title: "Wood Plates"
+			x: 10.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["1001001200000000"]
+			description: [
+				"LV machines ask for circuits. Make the parts first."
+				"Vacuum tubes need a glass tube: glass dust in the alloy smelter with a ball mold."
+				"The board and resistors take sticky resin, and resistors also take paper. The red alloy cables start as copper and redstone."
+			]
+			id: "1001001000000000"
+			shape: "hexagon"
+			tasks: [
+				{ id: "1001001000000101", item: "gtceu:vacuum_tube", type: "item" }
+				{ id: "1001001000000102", item: "gtceu:resistor", type: "item" }
+				{ id: "1001001000000103", item: "gtceu:basic_electronic_circuit", type: "item" }
+			]
+			title: "Your First Circuit"
+			x: 12.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["1001000900000000"]
+			description: [
+				"LV machines are built around this hull. It takes steel, wrought iron and tin cable."
+			]
+			id: "1001001100000000"
+			shape: "hexagon"
+			tasks: [
+				{ id: "1001001100000101", item: "gtceu:lv_machine_hull", type: "item" }
+			]
+			title: "Machine Hull"
+			x: 10.0d
+			y: 5.0d
 		}
 	]
 	title: "Steam Age"
