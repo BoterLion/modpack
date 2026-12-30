@@ -85,7 +85,8 @@ Sequenced assembly ondersteunt pressing, deploying, filling en cutting. Andere s
 
 | Mechanism | Basis | Stappen (concept) |
 |---|---|---|
-| LV | Steel plate | Deploy shaft, deploy cogwheel, press |
+| Steam | Bronze plate | Press met shaft en cogwheel in een basin |
+| LV | Steel plate | Deploy Steam Mechanism, deploy shaft, deploy cogwheel, press |
 | MV | Aluminium plate | Deploy LV Mechanism, fill lubricant, deploy gear, press |
 | HV | Stainless steel plate | Deploy MV Mechanism, fill lubricant, deploy screws, cut |
 | EV | Titanium plate | Eén lijn maakt drie subonderdelen (Drive, Control, Frame). Sorteren en samenvoegen met een HV Mechanism |

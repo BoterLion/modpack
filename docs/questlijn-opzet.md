@@ -25,8 +25,8 @@ Vooraan staat het hoofdstuk `start` (Start Here): acht vinkjes-quests met uitleg
 | 15 | The Deployer | `create:electron_tube`, `create:deployer` | Rose quartz polijsten met schuurpapier; papier komt uit de press. |
 | 16 | Wood Plates | `gtceu:lp_steam_macerator`, `gtceu:wood_plate` | De printplaat vraagt houten platen; de macerator kost 2 diamanten. |
 | 17 | Your First Circuit | `gtceu:vacuum_tube`, `gtceu:resistor`, `gtceu:basic_electronic_circuit` | De turbine en de assembler vragen circuits. |
-| 18 | Machine Hull | `gtceu:lv_machine_hull` | Staal, smeedijzer en tinkabel. |
-| 19 | Your First Mechanism | `kubejs:lv_mechanism` | Sequenced assembly: steel plate, shaft, cogwheel, press. Uitleggen waarom: elke tier heeft zijn eigen Mechanism. |
+| 18 | Machine Hull | `gtceu:lv_machine_hull` | Staal, smeedijzer, tinkabel en een Steam Mechanism. |
+| 19 | Your First Mechanism | `kubejs:lv_mechanism` | Sequenced assembly: steel plate, Steam Mechanism, shaft, cogwheel, press. Uitleggen waarom: elke tier heeft zijn eigen Mechanism. |
 | 20 | The LV Motor | `gtceu:lv_electric_motor` | Eerste motor met ijzeren staven (magnetisch staal komt pas later). Zet de Mechanism-lijn zo dat hij blijft draaien. |
 | 21 | First Power | `gtceu:lv_steam_turbine` | Turbine vraagt 2 motoren. De assembler daarna vraagt er 10: maak die lijn dus meteen goed. |
 

@@ -11,7 +11,7 @@
 			dependencies: ["1001000B00000000", "1001000500000000", "1001000600000000"]
 			description: [
 				"Every tier has its own Mechanism, and only Create can make it."
-				"Send a steel plate past a deployer with a shaft, a deployer with a cogwheel and a press."
+				"Send a steel plate past three deployers, holding a Steam Mechanism, a shaft and a cogwheel, in that order. Finish with a press."
 			]
 			id: "1002000100000000"
 			shape: "hexagon"

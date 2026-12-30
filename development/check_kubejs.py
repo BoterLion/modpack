@@ -4,6 +4,7 @@ Uses the server mods of mods.lock.json (from development/client/mods, see fetch.
 the libraries and config of development/server; the world is thrown away each run.
 Usage: python -I -B development/check_kubejs.py
 """
+import functools
 import hashlib
 import json
 import os
@@ -108,10 +109,15 @@ def mentions(node, item):
     return node == item
 
 
+@functools.cache
+def all_recipes():
+    """Read once: the checks go through every recipe many times."""
+    return [json.loads(file.read_text(encoding='utf-8')) for file in (EXPORT / 'recipes').rglob('*.json')]
+
+
 def producers(item):
     """Every exported recipe that yields this item."""
-    recipes = (json.loads(file.read_text(encoding='utf-8')) for file in (EXPORT / 'recipes').rglob('*.json'))
-    return [r for r in recipes if mentions([r.get(key) for key in OUTPUT_KEYS], item)]
+    return [r for r in all_recipes() if mentions([r.get(key) for key in OUTPUT_KEYS], item)]
 
 
 def needs(recipe_json, item):
@@ -129,11 +135,17 @@ def one_way_to_the_mechanism():
     return len(found) == 1 and found[0]['type'] == 'create:sequenced_assembly'
 
 
+def steam_mechanism_is_the_way_into_lv():
+    made = producers('kubejs:steam_mechanism')
+    hulls = producers('gtceu:lv_machine_hull')
+    # By hand and in the assembler. A third recipe must be looked at before it is accepted.
+    return (len(made) == 1 and made[0]['type'] == 'create:compacting'
+            and len(hulls) == 2 and all(needs(hull, 'kubejs:steam_mechanism') for hull in hulls)
+            and mentions([r.get('sequence') for r in producers('kubejs:lv_mechanism')], 'kubejs:steam_mechanism'))
+
+
 def recipes_of(kind):
-    for file in (EXPORT / 'recipes').rglob('*.json'):
-        found = json.loads(file.read_text(encoding='utf-8'))
-        if found.get('type') == kind:
-            yield found
+    return (r for r in all_recipes() if r.get('type') == kind)
 
 
 def shaped_motors_cost_gregtech_plus_the_mechanism():
@@ -185,7 +197,7 @@ def crushing_wheels_take_every_gregtech_ore():
 
 
 def no_dead_end_crushed_ore():
-    recipes = [json.loads(f.read_text(encoding='utf-8')) for f in (EXPORT / 'recipes').rglob('*.json')]
+    recipes = all_recipes()
     metals = ('iron', 'copper', 'gold', 'zinc', 'tin', 'lead', 'nickel', 'silver', 'platinum')
     return all(not mentions([r.get(k) for r in recipes for k in OUTPUT_KEYS], f'create:crushed_raw_{m}')
                or any(needs(r, f'create:crushed_raw_{m}') for r in recipes) for m in metals)
@@ -305,6 +317,7 @@ def quests_are_sound():
 CHECKS = [
     ('every LV motor recipe needs the LV Mechanism', lv_motors_need_the_mechanism),
     ('the LV Mechanism only comes from its Create sequenced assembly', one_way_to_the_mechanism),
+    ('the Steam Mechanism only comes from a press, and every LV hull and LV Mechanism needs it', steam_mechanism_is_the_way_into_lv),
     ('the LV motor by hand costs what it did in GregTech, plus the Mechanism', shaped_motors_cost_gregtech_plus_the_mechanism),
     ('the crushing wheels take every GregTech ore and never beat the forge hammer', crushing_wheels_take_every_gregtech_ore),
     ('no recipe makes a crushed ore that nothing can use', no_dead_end_crushed_ore),

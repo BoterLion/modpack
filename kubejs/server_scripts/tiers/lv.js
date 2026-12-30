@@ -4,6 +4,7 @@ ServerEvents.recipes(event => {
   const incomplete = 'kubejs:incomplete_lv_mechanism'
 
   event.recipes.create.sequenced_assembly([mechanism], '#forge:plates/steel', [
+    event.recipes.create.deploying(incomplete, [incomplete, 'kubejs:steam_mechanism']),
     event.recipes.create.deploying(incomplete, [incomplete, 'create:shaft']),
     event.recipes.create.deploying(incomplete, [incomplete, 'create:cogwheel']),
     event.recipes.create.pressing(incomplete, incomplete)

@@ -273,6 +273,7 @@
 			description: [
 				"LV machines ask for circuits. Make the parts first."
 				"Vacuum tubes need a glass tube: glass dust in the alloy smelter with a ball mold."
+				"A press over a basin makes two tubes from one glass tube. Set the basin's filter to the vacuum tube, or it packs loose wires into thicker ones."
 				"The board and resistors take sticky resin, and resistors also take paper. The red alloy cables start as copper and redstone."
 			]
 			id: "1001001000000000"
@@ -289,7 +290,8 @@
 		{
 			dependencies: ["1001000900000000"]
 			description: [
-				"LV machines are built around this hull. It takes steel, wrought iron and tin cable."
+				"LV machines are built around this hull. It takes steel, wrought iron, tin cable and a Steam Mechanism."
+				"A press makes that Mechanism from a bronze plate, a shaft and a cogwheel in a basin."
 			]
 			id: "1001001100000000"
 			shape: "hexagon"
