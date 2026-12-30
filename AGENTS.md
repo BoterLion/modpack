@@ -10,8 +10,8 @@
 
 ## Rollen
 
-- **Main coder** — Claude Code, Sonnet 5.6, effort xhigh: features, refactors en aanpassingen.
-- **Tweede coder** — Codex, `gpt-6.3-astra`: alleen auth, security, data-integriteit, complexe bugs en architectuur.
+- **Main coder** — Claude Code, Opus 5.6, effort high: plannen, integreren, controleren en het werk dat niet los te delegeren is.
+- **Tweede coder** — Codex, `gpt-6.3-astra`: afgebakende taken als agent (features, scripts, onderzoek), en altijd auth, security, data-integriteit, complexe bugs en architectuur.
 - **Reviewer** — Codex, `gpt-6.1-terra`: alleen lezen en beoordelen.
 
 Ben je Codex, dan geldt de rest van dit bestand niet voor jou: roep zelf geen reviewer of andere agent aan. Als reviewer wijzig je niets; controleer op bugs, security, edge-cases en ontbrekende checks.
@@ -20,7 +20,11 @@ Ben je Codex, dan geldt de rest van dit bestand niet voor jou: roep zelf geen re
 
 ### Delegeren aan de tweede coder
 
-Gebruik de subagent `codex:codex-rescue` met `--model gpt-6.3-astra`. Die mag standaard bestanden wijzigen: één schrijver tegelijk, dus wijzig zelf niets tot Codex klaar is. Controleer daarna de diff.
+Kies bij een taak die je aan een agent zou geven eerst Codex: de subagent `codex:codex-rescue` met `--model gpt-6.3-astra`. Neem een Claude-agent als de taak tools of context vraagt die Codex niet heeft, of als Codex niet draait (login, quota, fout); meld dat laatste.
+
+- Die mag standaard bestanden wijzigen. Meerdere schrijvers tegelijk mag alleen als elke agent zijn eigen bestanden heeft; noem die in de opdracht en wijzig ze zelf niet tot de agent klaar is.
+- Alleen de main coder draait `check_kubejs.py`, werkt gedeelde bestanden bij (`mods.lock.json`, `fetch.py`, `check_kubejs.py`, `DECISIONS.md`) en commit.
+- Controleer daarna de diff.
 
 ### Review
 
