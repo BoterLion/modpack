@@ -72,6 +72,20 @@ items=[
     ('https://maven.ftb.dev/releases/dev/ftb/mods/ftb-chunks-forge/2001.3.9/ftb-chunks-forge-2001.3.9.jar','ftb-chunks-forge-2001.3.9.jar'),
     ('https://maven.ftb.dev/releases/dev/ftb/mods/ftb-ultimine-forge/2001.1.8/ftb-ultimine-forge-2001.1.8.jar','ftb-ultimine-forge-2001.1.8.jar'),
     ('https://maven.ftb.dev/releases/dev/ftb/mods/ftb-xmod-compat-forge/2.1.3/ftb-xmod-compat-forge-2.1.3.jar','ftb-xmod-compat-forge-2.1.3.jar'),
+    # World: structures, per-player loot, and LootJS to edit their chests.
+    ('structory','Structory_1.20.x_v1.3.5.jar'),
+    ('towns-and-towers','Towns-and-Towers-1.12-Fabric+Forge.jar'),
+    ('cristel-lib','cristellib-1.1.6-forge.jar'),
+    ('when-dungeons-arise','DungeonsArise-1.20.x-2.1.58-release.jar'),
+    ('lootr','lootr-forge-1.20-0.7.35.94.jar'),
+    ('lootjs','lootjs-forge-1.20.1-2.13.1.jar'),
+    # Building.
+    ('create-deco','createdeco-2.0.3-1.20.1-forge.jar'),
+    ('copycats','copycats-3.0.10+mc.1.20.1-forge.jar'),
+    ('macaws-roofs','mcw-roofs-2.3.2-mc1.20.1forge.jar'),
+    ('macaws-windows','mcw-mcwwindows-2.4.2-mc1.20.1forge.jar'),
+    ('macaws-lights-and-lamps','mcw-lights-1.1.5-mc1.20.1forge.jar'),
+    ('another-furniture','another_furniture-forge-1.20.1-3.0.4.jar'),
 ]
 with concurrent.futures.ThreadPoolExecutor(5) as pool: results=list(pool.map(install,items))
 mods.mkdir(exist_ok=True,parents=True)
