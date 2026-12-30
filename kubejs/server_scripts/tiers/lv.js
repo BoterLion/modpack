@@ -9,14 +9,16 @@ ServerEvents.recipes(event => {
     event.recipes.create.pressing(incomplete, incomplete)
   ]).transitionalItem(incomplete).loops(1).id(mechanism)
 
-  // Standard GregTech cost plus the Mechanism. The crafting grid is full, so there it takes the place of one rod.
+  // Standard GregTech cost plus the Mechanism. The crafting grid is full, so two single wires become one
+  // double wire (made from those two) and the Mechanism gets the free slot.
   const motor = metal => {
     const rod = `#forge:rods/${metal}`
     const magnet = `#forge:rods/magnetic_${metal}`
 
     event.remove({ id: `gtceu:shaped/electric_motor_lv_${metal}` })
-    event.shaped('gtceu:lv_electric_motor', ['CWR', 'WMW', 'XWC'], {
-      C: 'gtceu:tin_single_cable', W: 'gtceu:copper_single_wire', R: rod, M: magnet, X: mechanism
+    event.shaped('gtceu:lv_electric_motor', ['CXR', 'WMW', 'RDC'], {
+      C: 'gtceu:tin_single_cable', W: 'gtceu:copper_single_wire', D: 'gtceu:copper_double_wire',
+      R: rod, M: magnet, X: mechanism
     }).id(`kubejs:shaped/electric_motor_lv_${metal}`)
 
     event.remove({ id: `gtceu:assembler/electric_motor_lv_${metal}` })
